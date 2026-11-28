@@ -1720,13 +1720,14 @@ function hbMonthlyTitleAndControls(){
 function hbMatchWorshipCalendarHeadingSize(){
  const route=path();if(route&&route!=='home'&&route!=='index')return;
  const app=document.getElementById('app');if(!app)return;
- // The Naver blog heading is the single live typography reference.
- const blogTitle=app.querySelector('#hb-home-naver-blog .hb-blog-heading h2');
+ // Use the live "하늘바람교회 영상" heading as the only typography reference.
+ const video=app.querySelector('.home-video-six-header h2')||
+  [...app.querySelectorAll('h2,h3,h4')].find(n=>(n.textContent||'').replace(/\s+/g,'').trim()==='하늘바람교회영상');
+ const measured=video?parseFloat(getComputedStyle(video).fontSize):NaN;
  const fallback=window.innerWidth<=700?21:24;
- const measured=blogTitle?parseFloat(getComputedStyle(blogTitle).fontSize):fallback;
- const size=Math.min(29,Math.max(18,Number.isFinite(measured)?measured:fallback))+'px';
+ const size=(Number.isFinite(measured)&&measured>12&&measured<45?measured:fallback)+'px';
  const norm=n=>(n?.textContent||'').replace(/\s+/g,'').trim();
- const exact=/^(이번주교회주보|이번주교회정보|월간교회일정|교회일정|언론속하늘바람교회)$/;
+ const exact=/^(이번주교회주보|이번주교회정보|예배시간|예배시간안내|예배안내|월간교회일정|교회일정|언론속하늘바람교회|하늘바람교회블로그최신글|하늘바람교회카페포토갤러리)$/;
  const titles=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"],#hb-new-worship-2026 .hb-new-worship-title')];
  for(const el of titles){
   if(el.closest('nav,footer,.article,.page-grid'))continue;
@@ -1757,8 +1758,9 @@ function hbReorderMainSections(){
    if(n.matches('section,article,.card,[class*="bulletin"]'))candidates.push(n);
   }
   const bulletin=candidates[0];
-  if(bulletin&&!bulletin.contains(worship)&&worship.nextElementSibling!==bulletin){
-   worship.insertAdjacentElement('afterend',bulletin);
+  if(bulletin&&!bulletin.contains(worship)&&!worship.contains(bulletin)&&bulletin.nextElementSibling!==worship){
+   // Weekly bulletin first, worship information immediately below.
+   worship.insertAdjacentElement('beforebegin',bulletin);
   }
  }
  // Place press coverage in the lower poster area, after blog/cafe and calendar.
