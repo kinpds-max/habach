@@ -881,6 +881,79 @@ function hbAlignHomeContentEdges(){
   panel.classList.add('hb-edge-aligned-home');
  }
 }
+/* Mobile: match the exact left and right of the church-video card grid. */
+function hbVideoAlignedMobileEdges(){
+ if(!document.getElementById('hb-video-aligned-mobile-edges')){
+  const sheet=document.createElement('style');sheet.id='hb-video-aligned-mobile-edges';
+  sheet.textContent=`
+  @media(max-width:700px){
+   html.hb-square-home{--hb-video-side:20px}
+   html.hb-square-home #app #hb-home-naver-blog,
+   html.hb-square-home #app #hb-home-cafe-preview,
+   html.hb-square-home #app #hb-press-preview,
+   html.hb-square-home #app .hb-edge-aligned-home,
+   html.hb-square-home #app .hb-mbmc-footer-banner,
+   html.hb-square-home #app #hb-vision-2027,
+   html.hb-square-home #app .hb-home-video-aligned{
+     box-sizing:border-box!important;
+     width:calc(100vw - 2 * var(--hb-video-side))!important;
+     max-width:calc(100vw - 2 * var(--hb-video-side))!important;
+     padding-left:0!important;padding-right:0!important;
+     margin-left:0!important;margin-right:0!important;
+     position:relative!important;
+     left:50%!important;transform:translateX(-50%)!important;
+     border-radius:0!important;
+   }
+   html.hb-square-home #app .hb-home-video-aligned{
+     margin-left:auto!important;margin-right:auto!important;
+     left:auto!important;transform:none!important;
+   }
+   html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
+   html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards>a,
+   html.hb-square-home #app #hb-home-cafe-preview>a,
+   html.hb-square-home #app #hb-home-latest-bulletin-restored,
+   html.hb-square-home #app .hb-edge-aligned-home .card,
+   html.hb-square-home #app .hb-edge-aligned-home .news-bulletin{
+     width:100%!important;max-width:100%!important;
+     box-sizing:border-box!important;
+   }
+   html.hb-square-home #app .hb-mbmc-footer-banner,
+   html.hb-square-home #app .hb-mbmc-footer-banner img,
+   html.hb-square-home #app .hb-edge-aligned-home,
+   html.hb-square-home #app .hb-edge-aligned-home [class*="event"],
+   html.hb-square-home #app .hb-edge-aligned-home [class*="schedule"],
+   html.hb-square-home #app .hb-edge-aligned-home [class*="calendar"],
+   html.hb-square-home #app .hb-edge-aligned-home [class*="bulletin"],
+   html.hb-square-home #app .hb-edge-aligned-home img,
+   html.hb-square-home #app #hb-press-preview,
+   html.hb-square-home #app #hb-press-preview img,
+   html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards>a,
+   html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards>a img,
+   html.hb-square-home #app #hb-home-cafe-preview>a,
+   html.hb-square-home #app #hb-home-cafe-preview>a span:last-child{
+     border-radius:0!important;
+   }
+  }
+  footer .footer-brand img,
+  footer .footer-brand a:has(img),
+  footer img[alt*="하늘바람"],
+  footer img[alt*="미션브릿지"]{border-radius:0!important}
+  `;
+  document.head.append(sheet);
+ }
+ if(window.innerWidth>700)return;
+ const grid=document.querySelector('#app .home-video-six-grid');
+ if(!grid)return;
+ const card=grid.querySelector(':scope > *');
+ const rootRect=(card||grid).getBoundingClientRect();
+ const secondRect=grid.getBoundingClientRect();
+ const left=Math.max(10,Math.min(48,Math.round(rootRect.left)));
+ const right=Math.max(10,Math.min(48,Math.round(window.innerWidth-secondRect.right)));
+ const inset=Math.max(left,right);
+ const value=inset+'px';
+ if(document.documentElement.style.getPropertyValue('--hb-video-side')!==value)
+  document.documentElement.style.setProperty('--hb-video-side',value);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -898,7 +971,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
