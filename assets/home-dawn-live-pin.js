@@ -95,11 +95,18 @@ function press(){
  const headings=[...app.querySelectorAll('h2,h3,h4')];
  const schedule=headings.find(h=>/월간\s*교회일정|교회일정/.test(h.textContent||''));
  const bulletin=headings.find(h=>/이번\s*주\s*교회\s*주보/.test(h.textContent||''));
- const blog=app.querySelector('#hb-home-naver-blog');
- const anchor=schedule||bulletin,holder=anchor&&(anchor.closest('section')||anchor.parentElement);
- if(blog&&blog.parentNode)blog.insertAdjacentElement('beforebegin',section);
- else if(holder&&holder.parentNode)holder.insertAdjacentElement(schedule?'afterend':'beforebegin',section);
- else app.append(section);
+ const poster=document.querySelector('.hb-mbmc-footer-banner')||document.querySelector('#hb-vision-2027');
+ if(poster&&app.contains(poster)){
+  let insertion=poster;
+  for(let node=poster.parentElement,depth=0;node&&node!==app&&depth<7;node=node.parentElement,depth++){
+   if(node.querySelector('#hb-home-naver-blog,#hb-home-cafe-preview,#hb-new-worship-2026'))break;
+   if(node.matches('section,.card,[class*="banner"]'))insertion=node;
+  }
+  insertion.insertAdjacentElement('beforebegin',section);
+ }else{
+  // If the footer poster lives outside #app, the end of #app is immediately above it.
+  app.append(section);
+ }
 }
 function apply(){
  const oldPreview=document.getElementById('hb-press-preview');
