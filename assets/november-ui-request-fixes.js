@@ -254,9 +254,9 @@ function hbHomeCafePreview(){
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:none;width:100%;margin:0 auto;padding:34px 22px 24px;min-height:370px;background:#fff;border:1px solid #e8ecef;border-radius:0;text-decoration:none;color:#171717';
  const hint=document.createElement('span');hint.textContent='카페에 가입하면 바로 글을 볼 수 있어요!';hint.style.cssText='font-size:15px;color:#989898;margin:0 0 20px';
  const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;font-size:.7em;font-weight:700;color:#555;margin-bottom:12px">하늘바람교회 멤버와 함께하세요</span><span style="display:block;color:#009ee7;font-size:1em;font-weight:900;white-space:normal;word-break:keep-all">김포하늘바람교회</span><span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
- const mission=document.createElement('span');mission.textContent='12 교회를 세우고, 300명의 선교사를 파송하고, 5000명을 먹이는 하나님이 일하시는 교회';mission.style.cssText='font-size:14px;color:#989898;line-height:1.7;max-width:660px;margin:12px auto 16px;word-break:keep-all;text-align:center';
+
  const cta=document.createElement('span');cta.textContent='10초 만에 가입하기';cta.style.cssText='box-sizing:border-box;display:block;width:100%;padding:15px 12px;border-radius:12px;background:#00b35a;color:#fff;font-weight:800;font-size:19px';
- preview.append(hint,count,mission,cta);
+ preview.append(hint,count,cta);
  // Expand the cafe join preview on desktop, retaining the compact mobile layout.
  if(!document.getElementById('hb-cafe-desktop-wide')){
   const wide=document.createElement('style');wide.id='hb-cafe-desktop-wide';
@@ -1733,8 +1733,10 @@ function hbMatchWorshipCalendarHeadingSize(){
   if(el.closest('nav,footer,.article,.page-grid'))continue;
   if(!exact.test(norm(el)))continue;
   if([...el.children].some(child=>exact.test(norm(child))))continue;
-  if(el.style.getPropertyValue('font-size')!==size||el.style.getPropertyPriority('font-size')!=='important')
-   el.style.setProperty('font-size',size,'important');
+  const reduced=/^(예배시간|예배시간안내|예배안내|월간교회일정|교회일정)$/.test(norm(el));
+  const desired=reduced?Math.max(16,parseFloat(size)-3)+'px':size;
+  if(el.style.getPropertyValue('font-size')!==desired||el.style.getPropertyPriority('font-size')!=='important')
+   el.style.setProperty('font-size',desired,'important');
   if(el.style.getPropertyValue('text-align')!=='center')
    el.style.setProperty('text-align','center','important');
  }
@@ -1882,7 +1884,7 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{
-     box-sizing:border-box!important;padding:0!important;margin:0 0 6px!important;gap:0!important;
+     box-sizing:border-box!important;padding:0!important;margin:0 0 12px!important;gap:0!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading h2,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading h2,
@@ -1895,16 +1897,19 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading p,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading p,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header p{
-     margin:5px 0 0!important;padding:0!important;line-height:1.45!important;
+     margin:7px 0 0!important;padding:0!important;line-height:1.5!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
    html.hb-square-home #app #hb-home-cafe-preview>a,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-grid{margin-top:0!important;padding-top:0!important}
    /* Keep the cafe card's internal content padding; only reduce its external gap. */
-   html.hb-square-home #app #hb-home-cafe-preview>a{padding-top:24px!important}
+   html.hb-square-home #app #hb-home-cafe-preview>a{padding-top:20px!important;padding-bottom:20px!important;min-height:0!important;height:auto!important;gap:14px!important}
+   html.hb-square-home #app #hb-home-cafe-preview>a>span:first-child{margin-bottom:5px!important}
    html.hb-square-home #app #hb-home-naver-blog{padding-top:8px!important;padding-bottom:4px!important;margin-bottom:6px!important}
    html.hb-square-home #app #hb-home-cafe-preview{padding-top:8px!important;margin-top:8px!important;padding-bottom:8px!important;margin-bottom:12px!important}
    html.hb-square-home #app .home-video-six.hb-home-video-aligned{padding-top:0!important;margin-top:8px!important}
+   html.hb-square-home #app #hb-new-worship-2026 .hb-new-worship-cell{font-size:clamp(12px,2.2vw,15px)!important;line-height:1.5!important}
+   html.hb-square-home #app .hb-monthly-controls-unified>span,html.hb-square-home #app .hb-monthly-controls-unified>[class*="month"],html.hb-square-home #app .hb-monthly-controls-unified>[class*="date"]{font-size:14px!important}
    /* Match the existing weekly bulletin panel background (#f6f9fd). */
    html.hb-square-home #app #hb-new-worship-2026,
    html.hb-square-home #app #hb-new-worship-2026 .hb-new-worship-title,
@@ -1914,7 +1919,7 @@ function hbTightenBlogCafeGaps(){
    @media(max-width:700px){
      html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
      html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
-     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:5px!important}
+     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:10px!important}
      html.hb-square-home #app #hb-home-cafe-preview{padding-top:6px!important;margin-top:6px!important}
    }
  `;
@@ -1958,6 +1963,15 @@ function hbForceSquareCalendarCorners(){
     parent.getBoundingClientRect().height-region.getBoundingClientRect().height<90)
   parent.style.setProperty('border-radius','0px','important');
 }
+/* Place the church vision at the bottom of the site, outside the cafe card. */
+function hbFooterVision(){
+ const footer=document.querySelector('footer.hb-footer');
+ if(!footer||footer.querySelector('#hb-footer-church-vision'))return;
+ const p=document.createElement('p');p.id='hb-footer-church-vision';
+ p.textContent='12 교회를 세우고, 300명의 선교사를 파송하고, 5000명을 먹이는 하나님이 일하시는 교회';
+ p.style.cssText='box-sizing:border-box;max-width:1160px;margin:18px auto 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);text-align:center;color:#d6e2ef;font-size:13px;line-height:1.65;word-break:keep-all';
+ footer.append(p);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1975,7 +1989,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbForceSquareCalendarCorners();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbForceSquareCalendarCorners();hbFooterVision();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
