@@ -1705,7 +1705,7 @@ function hbMatchWorshipCalendarHeadingSize(){
  const fallback=window.innerWidth<=700?21:24;
  const measured=blogTitle?parseFloat(getComputedStyle(blogTitle).fontSize):fallback;
  const size=Math.min(29,Math.max(18,Number.isFinite(measured)?measured:fallback))+'px';
- const norm=n=>(n?.textContent||'').replace(/\\s+/g,'').trim();
+ const norm=n=>(n?.textContent||'').replace(/\s+/g,'').trim();
  const exact=/^(이번주교회주보|이번주교회정보|예배시간|예배시간안내|예배안내|월간교회일정|교회일정|언론속하늘바람교회)$/;
  const titles=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"],#hb-new-worship-2026 .hb-new-worship-title')];
  for(const el of titles){
