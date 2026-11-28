@@ -1817,6 +1817,59 @@ function hbAlignHomeBlogCafeToBulletin(){
  }
 }
 
+function hbAlignCalendarDetailsToGrid(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const app=document.getElementById('app');if(!app)return;
+ const normalize=t=>(t||'').replace(/\s+/g,'').trim();
+ const heading=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"]')]
+  .find(e=>/^(월간교회일정|교회일정)$/.test(normalize(e.textContent))&&!e.closest('nav,footer,.article,.page-grid'));
+ if(!heading)return;
+ let section=null;
+ for(let node=heading.parentElement,depth=0;node&&node!==app&&depth<11;node=node.parentElement,depth++){
+  const t=normalize(node.textContent);
+  if(t.includes('이번주교회주보')||t.includes('예배시간안내')||node.querySelector('#hb-new-worship-2026,#hb-canonical-bulletin-viewer'))break;
+  if(node.querySelectorAll('button').length>=2 &&
+      (node.querySelector('table,[class*="calendar"],[class*="day-grid"],[role="grid"]')||node.querySelectorAll('[role="gridcell"]').length>=7)){
+   section=node;
+  }
+ }
+ if(!section)return;
+ const bounds=section.getBoundingClientRect();
+ if(bounds.width<250)return;
+ // The full calendar card is the alignment target; avoid using the inner, padded event list.
+ const targetLeft=bounds.left,targetWidth=Math.round(bounds.width);
+ const detailDate=/^\d{1,2}[.\/]\d{1,2}$/;
+ const leaves=[...section.querySelectorAll('span,strong,b,div,p,time')].filter(el=>
+  el.children.length===0 && detailDate.test((el.textContent||'').trim()));
+ const done=new Set();
+ for(const date of leaves){
+  let card=null;
+  for(let node=date.parentElement,depth=0;node&&node!==section&&depth<8;node=node.parentElement,depth++){
+   const rect=node.getBoundingClientRect();
+   const txt=normalize(node.textContent);
+   if(rect.width>bounds.width*.65 && rect.width<=bounds.width+5 &&
+      rect.height>=55&&rect.height<=260 &&
+      txt.length>8 && txt.length<420){
+    card=node;break;
+   }
+  }
+  if(!card||done.has(card))continue;
+  done.add(card);
+  card.classList.add('hb-calendar-detail-edge-aligned');
+  card.style.setProperty('box-sizing','border-box','important');
+  card.style.setProperty('width',targetWidth+'px','important');
+  card.style.setProperty('max-width','none','important');
+  card.style.setProperty('position','relative','important');
+  card.style.setProperty('left','0px','important');
+  const after=card.getBoundingClientRect();
+  card.style.setProperty('left',Math.round(targetLeft-after.left)+'px','important');
+ }
+ if(!document.getElementById('hb-calendar-detail-rectangles')){
+  const css=document.createElement('style');css.id='hb-calendar-detail-rectangles';
+  css.textContent='#app .hb-calendar-detail-edge-aligned{border-radius:0!important}';
+  document.head.append(css);
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1834,7 +1887,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
