@@ -1202,6 +1202,62 @@ function hbCenterWorshipBulletinCalendar(){
   }
  }
 }
+/* The worship-information panel shares the exact left/right edges of the home bulletin. */
+function hbMatchWorshipToBulletinWidth(){
+ if(!(!path()||path()==='home'||path()==='index'))return;
+ if(!document.getElementById('hb-worship-bulletin-width-20261129')){
+  const css=document.createElement('style');css.id='hb-worship-bulletin-width-20261129';
+  css.textContent=`
+    html.hb-square-home #app .hb-worship-matches-bulletin{
+      box-sizing:border-box!important;max-width:none!important;
+      min-width:0!important;border-radius:0!important;
+    }
+    html.hb-square-home #app .hb-worship-matches-bulletin > *,
+    html.hb-square-home #app .hb-worship-matches-bulletin table{
+      box-sizing:border-box!important;border-radius:0!important;
+    }
+    html.hb-square-home #app .hb-worship-matches-bulletin [class*="header"]{
+      border-radius:0!important;
+    }
+  `;
+  document.head.append(css);
+ }
+ const headings=[...document.querySelectorAll('#app h2,#app h3,#app h4,#app h5,#app [class*="title"]')]
+  .filter(h=>!h.closest('nav,footer,.page-grid,.article'));
+ const findTitle=(pattern)=>headings.find(h=>{
+  const t=(h.textContent||'').replace(/\\s+/g,'').trim();
+  return pattern.test(t) && ![...h.children].some(c=>pattern.test((c.textContent||'').replace(/\\s+/g,'').trim()));
+ });
+ const bulletin=findTitle(/^(이번주교회주보|이번주교회정보)$/);
+ const worship=findTitle(/^(예배시간|예배시간안내|예배안내)$/);
+ if(!bulletin||!worship)return;
+ const findPanel=(heading)=>{
+  let node=heading.parentElement;
+  while(node&&node.id!=='app'){
+   if(node.matches('section,.card,[class*="worship"],[class*="bulletin"],[class*="panel"],[class*="table-wrap"]') &&
+      node.querySelectorAll('h2,h3,h4,h5').length<=2)return node;
+   node=node.parentElement;
+  }
+  return heading.parentElement?.parentElement||null;
+ };
+ const ref=findPanel(bulletin), panel=findPanel(worship);
+ if(!ref||!panel||ref===panel||ref.contains(panel)||panel.contains(ref))return;
+ const refRect=ref.getBoundingClientRect();
+ if(refRect.width<150)return;
+ panel.classList.add('hb-worship-matches-bulletin');
+ // Set the same outside width (not just table content width), then align outer edges.
+ if(Math.abs(panel.getBoundingClientRect().width-refRect.width)>1)
+  panel.style.setProperty('width',Math.round(refRect.width)+'px','important');
+ panel.style.setProperty('max-width','none','important');
+ panel.style.setProperty('position','relative','important');
+ const rect=panel.getBoundingClientRect();
+ const mismatch=refRect.left-rect.left;
+ if(Math.abs(mismatch)>1){
+  const current=parseFloat(panel.style.left)||0;
+  const target=Math.round(current+mismatch);
+  if(Math.abs(target)<=150)panel.style.setProperty('left',target+'px','important');
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1219,7 +1275,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbCenterWorshipBulletinCalendar();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbCenterWorshipBulletinCalendar();hbMatchWorshipToBulletinWidth();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
