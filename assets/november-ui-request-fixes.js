@@ -361,6 +361,21 @@ function hbTopVisionBanner(){
  else blog.insertAdjacentElement('beforebegin',section);
  img.src='https://veghdecosrimscedkrdo.supabase.co/storage/v1/object/public/habach-bulletins/admin/site-home-video-banner?v='+Date.now();
 }
+/* New family registration notice immediately below the top vision banner. */
+function hbNewFamilyNotice(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const banner=document.getElementById('hb-vision-top-banner');
+ if(!banner)return;
+ let notice=document.getElementById('hb-new-family-registration-notice');
+ if(!notice){
+  notice=document.createElement('aside');
+  notice.id='hb-new-family-registration-notice';
+  notice.setAttribute('aria-label','새가족 등록 안내');
+  notice.textContent='새가족등록을 원하시는 성도분은 사역자분이나 새가족팀에 말씀해주시기 바랍니다';
+  notice.style.cssText='box-sizing:border-box;width:100%;max-width:none;margin:0 auto;padding:14px 20px;background:#f6f9fd;color:#314e66;text-align:center;font-size:clamp(12px,2.8vw,15px);font-weight:500;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;border-bottom:1px solid #e4ebf2';
+ }
+ if(banner.nextElementSibling!==notice)banner.insertAdjacentElement('afterend',notice);
+}
 function hbHeroBannerUploadButton(){
  const hero=document.getElementById('hero')||document.querySelector('.mainhero')||document.querySelector('section.hero');
  if(!hero||document.getElementById('hb-hero-banner-upload'))return;
@@ -2226,7 +2241,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
