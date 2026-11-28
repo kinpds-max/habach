@@ -74,16 +74,32 @@ function update(){
   if(viewer.dataset.collectionKey!==signature){
    viewer.dataset.collectionKey=signature;
    viewer.replaceChildren();
-   const slides=allBulletins.flatMap(e=>e.image_urls.map((url,i)=>({url,index:i,total:e.image_urls.length,title:e.title||e.bulletin_date+' 교회 주보'})));
-   if(slides.length){
-    const card=createViewer('hb-bulletin-unified-card');
-    card.removeAttribute('id');card.classList.add('hb-bulletin-archive-slide');
-    const img=card.querySelector('img'),link=card.querySelector('a'),label=card.querySelector('.hb-synced-bulletin-title');
-    const buttons=card.querySelectorAll('button'),count=card.querySelector('.hb-synced-bulletin-controls span');
-    let position=0;
-    function show(n){position=(n+slides.length)%slides.length;const x=slides[position];label.textContent=x.title;img.src=x.url;img.alt=x.title+' '+(x.index+1)+'쪽';link.href=x.url;count.textContent=(x.index+1)+' / '+x.total+'쪽 · 전체 '+(position+1)+' / '+slides.length;}
-    buttons[0].onclick=()=>show(position-1);buttons[1].onclick=()=>show(position+1);show(0);viewer.append(card);
-   }
+   const intro=document.createElement('p');
+   intro.className='hb-bulletin-history-intro';
+   intro.textContent='주보는 업로드된 순서대로 최신 날짜부터 확인할 수 있습니다. 각 주보를 펼치면 모든 페이지를 볼 수 있습니다.';
+   viewer.append(intro);
+   allBulletins.forEach((entry,index)=>{
+    const item=document.createElement('details');
+    item.className='hb-bulletin-history-entry';
+    item.open=index===0;
+    item.dataset.bulletinId=String(entry.id||entry.bulletin_date);
+    const summary=document.createElement('summary');
+    const date=String(entry.bulletin_date||'').replace(/-/g,'.');
+    const title=entry.title&&entry.title.trim()?entry.title.trim():date+' 교회 주보';
+    const label=document.createElement('span');
+    label.className='hb-bulletin-history-heading';
+    label.textContent=title;
+    const pageCount=document.createElement('span');
+    pageCount.className='hb-bulletin-history-count';
+    pageCount.textContent=entry.image_urls.length+'쪽'+(index===0?' · 최신 주보':'');
+    summary.append(label,pageCount);
+    const content=createViewer('hb-bulletin-history-pages-'+index);
+    content.removeAttribute('id');
+    content.classList.add('hb-bulletin-history-pages');
+    bind(content,entry);
+    item.append(summary,content);
+    viewer.append(item);
+   });
   }
   // Supersede duplicate legacy/static bulletin displays while preserving other board controls.
   for(const el of article.querySelectorAll('#hb-bulletin-20261025,#hb-community-single-bulletin-viewer,#hb-community-uploaded-bulletin,#hb-november-first-bulletin,.hb-book-section,.hb-book-reader')){
@@ -98,7 +114,8 @@ function update(){
   }
  }
 }
-const style=document.createElement('style');style.textContent='#app .hb-synced-bulletin-viewer{margin:15px 0 25px;padding:12px;border:1px solid #dce7f0;border-radius:14px;background:#f7fafd}#app .hb-synced-bulletin-title{font-weight:800;color:#2e5570;margin:0 0 12px}#app .hb-synced-bulletin-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}#app .hb-synced-bulletin-controls button{background:white;border:1px solid #cbdce9;border-radius:8px;padding:9px 15px;color:#315779;font-weight:700;cursor:pointer}';style.textContent+='#app .hb-community-bulletin-two-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start}#app .hb-community-bulletin-two-grid a{display:block;width:100%;min-width:0;border:1px solid #d9e4ed;border-radius:10px;overflow:hidden;background:#fff}#app .hb-community-bulletin-two-grid img{display:block;width:100%;height:auto;object-fit:contain} @media(max-width:600px){#app .hb-community-bulletin-two-grid{gap:8px!important}}';style.textContent+='#app #hb-community-synced-bulletin{border:0!important;background:transparent!important;padding:0!important}#app .hb-bulletin-archive-slide{margin:16px 0 28px;padding:16px;border:1px solid #dce7f0;border-radius:14px;background:#f7fafd}#app .hb-bulletin-archive-slide .hb-synced-bulletin-image-link{display:block;width:100%}#app .hb-bulletin-archive-slide img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}';document.head.append(style);
+const style=document.createElement('style');style.textContent='#app .hb-synced-bulletin-viewer{margin:15px 0 25px;padding:12px;border:1px solid #dce7f0;border-radius:14px;background:#f7fafd}#app .hb-synced-bulletin-title{font-weight:800;color:#2e5570;margin:0 0 12px}#app .hb-synced-bulletin-controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px}#app .hb-synced-bulletin-controls button{background:white;border:1px solid #cbdce9;border-radius:8px;padding:9px 15px;color:#315779;font-weight:700;cursor:pointer}';style.textContent+='#app .hb-community-bulletin-two-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start}#app .hb-community-bulletin-two-grid a{display:block;width:100%;min-width:0;border:1px solid #d9e4ed;border-radius:10px;overflow:hidden;background:#fff}#app .hb-community-bulletin-two-grid img{display:block;width:100%;height:auto;object-fit:contain} @media(max-width:600px){#app .hb-community-bulletin-two-grid{gap:8px!important}}';style.textContent+='#app #hb-community-synced-bulletin .hb-bulletin-history-intro{margin:12px 0 18px;color:#688398;font-size:14px;line-height:1.7}#app .hb-bulletin-history-entry{border:1px solid #dce7f0;border-radius:0;margin:0 0 12px;background:#fff}#app .hb-bulletin-history-entry>summary{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:16px 14px;cursor:pointer;list-style:none;color:#294f69;font-weight:800;word-break:keep-all}#app .hb-bulletin-history-entry>summary::-webkit-details-marker{display:none}#app .hb-bulletin-history-entry>summary:after{content:"▾";font-size:16px;margin-left:4px}#app .hb-bulletin-history-entry[open]>summary:after{content:"▴"}#app .hb-bulletin-history-heading{flex:1;min-width:0}#app .hb-bulletin-history-count{white-space:nowrap;font-size:12px;color:#7992a5;font-weight:600}#app .hb-bulletin-history-pages{border:0;border-top:1px solid #e7eef3;background:#f7fafd;padding:12px;margin:0;border-radius:0}#app .hb-bulletin-history-pages img,#app .hb-bulletin-history-pages button{border-radius:0!important}@media(max-width:600px){#app .hb-bulletin-history-entry>summary{padding:12px 10px;gap:7px}#app .hb-bulletin-history-count{font-size:11px}#app .hb-bulletin-history-pages{padding:8px}}';
+style.textContent+='#app #hb-community-synced-bulletin{border:0!important;background:transparent!important;padding:0!important}#app .hb-bulletin-archive-slide{margin:16px 0 28px;padding:16px;border:1px solid #dce7f0;border-radius:14px;background:#f7fafd}#app .hb-bulletin-archive-slide .hb-synced-bulletin-image-link{display:block;width:100%}#app .hb-bulletin-archive-slide img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}';document.head.append(style);
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 window.addEventListener('hashchange',()=>{schedule();load()});
