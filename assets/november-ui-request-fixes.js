@@ -1319,69 +1319,68 @@ function hbExpandActualWorshipPanel(){
 
 function hbFixWorshipOuterGeometry(){
  const page=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];
- if(page&&page!=='home'&&page!=='index')return;
+ if(page && page!=='home' && page!=='index')return;
  const app=document.getElementById('app');if(!app)return;
- if(!document.getElementById('hb-worship-corrected-v5')){
-  const style=document.createElement('style');style.id='hb-worship-corrected-v5';
-  style.textContent=[
-   '#app .hb-true-worship-panel,#app .hb-true-worship-panel *,#app .hb-real-calendar-card,#app .hb-real-calendar-card *{border-radius:0!important}',
-   '#app .hb-true-worship-panel{box-sizing:border-box!important;max-width:none!important;min-width:0!important;flex-shrink:0!important;overflow:visible!important}',
-   '#app .hb-true-worship-panel>*,#app .hb-true-worship-panel table{box-sizing:border-box!important;max-width:100%!important;width:100%!important}'
-  ].join('');
-  document.head.append(style);
+ if(!document.getElementById('hb-worship-frame-final-v6')){
+  const css=document.createElement('style');css.id='hb-worship-frame-final-v6';
+  css.textContent='#app .hb-worship-frame-final-v6,#app .hb-worship-frame-final-v6 *{border-radius:0!important}#app .hb-worship-frame-final-v6{box-sizing:border-box!important;max-width:none!important;overflow:visible!important}#app .hb-worship-frame-final-v6 table{width:100%!important;max-width:100%!important;border-radius:0!important}#app .hb-calendar-frame-final-v6,#app .hb-calendar-frame-final-v6 *{border-radius:0!important}';
+  document.head.append(css);
  }
- const norm=t=>(t||'').replace(/\s+/g,'');
- const descendants=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,div,span,td')];
- const title=descendants.find(el=>/^(예배시간|예배안내|예배시간안내)$/.test(norm(el.textContent))&&!el.closest('nav,footer,.page-grid,.article'));
- const service=descendants.find(el=>el.children.length<3&&norm(el.textContent).includes('시편의예배')&&norm(el.textContent).length<55&&!el.closest('nav,footer,.page-grid,.article'));
- const anchor=title||service;
- if(!anchor)return;
- const candidates=[];
- for(let n=anchor.parentElement,i=0;n&&n!==app&&i<15;n=n.parentElement,i++){
-  const t=norm(n.textContent);
-  if(t.includes('월간교회일정')||t.includes('이번주교회주보'))break;
-  if((t.includes('시편의예배')||t.includes('다윗의예배'))&&t.includes('금요')&&n.getBoundingClientRect().height>300)candidates.push(n);
- }
- if(!candidates.length)return;
- const panel=candidates[candidates.length-1];
- let targetLeft=window.innerWidth<=700?16:Math.max(16,(window.innerWidth-1160)/2);
- let targetWidth=Math.round(window.innerWidth-2*targetLeft);
- // Prefer the adjacent monthly-calendar panel's actual rendered edges.
- const calHeading=descendants.find(el=>/^(월간교회일정|교회일정)$/.test(norm(el.textContent))&&!el.closest('nav,footer,.page-grid,.article'));
- if(calHeading){
-  const options=[];
-  for(let node=calHeading.parentElement,i=0;node&&node!==app&&i<12;node=node.parentElement,i++){
-   const t=norm(node.textContent);
-   if(t.includes('예배시간')||t.includes('이번주교회주보'))break;
-   const rect=node.getBoundingClientRect();
-   if(rect.width>=200&&rect.width<=window.innerWidth-20&&rect.height>350)options.push(rect);
+ const normalized=node=>(node?.textContent||'').replace(/\s+/g,'');
+ const leaves=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,span,p,div,td,th')].filter(n=>n.children.length<=2);
+ const title=leaves.find(n=>/^(예배시간|예배안내|예배시간안내)$/.test(normalized(n)));
+ const first=leaves.find(n=>normalized(n).includes('시편의예배')&&normalized(n).length<85);
+ const last=leaves.find(n=>normalized(n).includes('금요')&&normalized(n).length<85);
+ if(!title&&!first)return;
+ const hasOtherSections=node=>/월간교회일정|이번주교회주보|하늘바람교회영상/.test(normalized(node));
+ const ancestors=node=>{
+  const arr=[];
+  for(let n=node?.parentElement,depth=0;n&&n!==app&&depth<16;n=n.parentElement,depth++){
+   if(hasOtherSections(n))break;
+   const rect=n.getBoundingClientRect();
+   if(rect.width>180&&rect.width<window.innerWidth+10&&rect.height>35)arr.push(n);
   }
-  if(options.length){
-   const widest=options.reduce((best,rect)=>rect.width>best.width?rect:best);
-   targetLeft=widest.left;targetWidth=Math.round(widest.width);
-  }
+  return arr;
+ };
+ const headerCandidates=ancestors(title);
+ const rowCandidates=ancestors(first);
+ // Prefer an outer wrapper containing the title, the first service, and the final service.
+ const common=headerCandidates.filter(n=>n.contains(first)&&(!last||n.contains(last))&&n.getBoundingClientRect().height>280);
+ let targets=common.length?[common[common.length-1]]:[];
+ if(!targets.length){
+  // Some versions have a separate heading and table; expand both, not just heading.
+  const outerHeader=headerCandidates.find(n=>{let r=n.getBoundingClientRect();return r.height>=45&&r.height<=180&&r.width>=200});
+  const outerRows=rowCandidates.filter(n=>(!last||n.contains(last))&&n.getBoundingClientRect().height>=250);
+  const outerBody=outerRows.length?outerRows[outerRows.length-1]:null;
+  targets=[outerHeader,outerBody].filter(Boolean);
  }
- panel.classList.add('hb-true-worship-panel');
- const previous=panel.dataset.hbV5Position||'';
- const intended=targetWidth+'|'+Math.round(targetLeft);
- if(previous===intended)return;
- panel.style.setProperty('transform','none','important');
- panel.style.setProperty('left','0','important');
- panel.style.setProperty('width',targetWidth+'px','important');
- panel.style.setProperty('min-width','0','important');
- panel.style.setProperty('max-width','none','important');
- panel.style.setProperty('position','relative','important');
- const actual=panel.getBoundingClientRect();
- const delta=Math.round(targetLeft-actual.left);
- panel.style.setProperty('left',delta+'px','important');
- panel.dataset.hbV5Position=intended;
- // Keep the calendar and its event cards rectangular without changing calendar layout.
- const calTitle=descendants.find(el=>/^(월간교회일정|교회일정)$/.test(norm(el.textContent))&&!el.closest('nav,footer,.page-grid,.article'));
- if(calTitle){
-  for(let n=calTitle.parentElement,i=0;n&&n!==app&&i<12;n=n.parentElement,i++){
-   const t=norm(n.textContent);
-   if(t.includes('예배시간')||t.includes('이번주교회주보'))break;
-   if(t.includes('월간교회일정')&&n.getBoundingClientRect().height>350)n.classList.add('hb-real-calendar-card');
+ if(!targets.length)return;
+ const bulletin=app.querySelector('#hb-canonical-bulletin-viewer');
+ let ref=bulletin?.closest('section,article,[class*="bulletin"]');
+ if(!ref)ref=app.querySelector('#hb-bulletin-heading-row')?.parentElement;
+ const rr=ref?.getBoundingClientRect();
+ // The home bulletin frame has ~5% screen gutters; use it rather than header padding.
+ const inset=window.innerWidth<=700?Math.max(16,Math.round(window.innerWidth*.053)):Math.max(16,Math.round((window.innerWidth-1160)/2));
+ const left=rr&&rr.width>=window.innerWidth*.7&&rr.width<=window.innerWidth?rr.left:inset;
+ const width=rr&&rr.width>=window.innerWidth*.7&&rr.width<=window.innerWidth?rr.width:window.innerWidth-2*inset;
+ for(const panel of targets){
+  panel.classList.add('hb-worship-frame-final-v6');
+  panel.style.setProperty('width',Math.round(width)+'px','important');
+  panel.style.setProperty('min-width','0','important');
+  panel.style.setProperty('max-width','none','important');
+  panel.style.setProperty('box-sizing','border-box','important');
+  panel.style.setProperty('position','relative','important');
+  panel.style.setProperty('transform','none','important');
+  panel.style.setProperty('left','0px','important');
+  const actual=panel.getBoundingClientRect();
+  panel.style.setProperty('left',Math.round(left-actual.left)+'px','important');
+ }
+ const cal=leaves.find(n=>/^(월간교회일정|교회일정)$/.test(normalized(n)));
+ if(cal){
+  for(let node=cal.parentElement,depth=0;node&&node!==app&&depth<13;node=node.parentElement,depth++){
+   const t=normalized(node);
+   if(/예배시간|이번주교회주보/.test(t))break;
+   if(node.getBoundingClientRect().height>300)node.classList.add('hb-calendar-frame-final-v6');
   }
  }
 }
