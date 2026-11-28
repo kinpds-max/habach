@@ -1872,6 +1872,43 @@ function hbAlignCalendarDetailsToGrid(){
   document.head.append(css);
  }
 }
+/* Compact the whitespace circled between blog/cafe descriptions and cards. */
+function hbTightenBlogCafeGaps(){
+ if(path()&&path()!=='home'&&path()!=='index')return;
+ if(document.getElementById('hb-compact-blog-cafe-spacing-20261129'))return;
+ const css=document.createElement('style');
+ css.id='hb-compact-blog-cafe-spacing-20261129';
+ css.textContent=`
+  #app #hb-home-naver-blog .hb-blog-heading{
+    margin-bottom:8px!important;
+    padding-bottom:0!important;
+  }
+  #app #hb-home-naver-blog .hb-blog-heading p{
+    margin-top:8px!important;
+    margin-bottom:0!important;
+  }
+  #app #hb-home-cafe-preview{
+    padding-top:10px!important;
+    margin-top:12px!important;
+  }
+  #app #hb-home-cafe-preview>p{
+    margin-top:8px!important;
+    margin-bottom:0!important;
+  }
+  #app #hb-home-cafe-preview>a{
+    margin-top:10px!important;
+  }
+  #app #hb-home-naver-blog{
+    margin-bottom:4px!important;
+  }
+  @media(max-width:700px){
+    #app #hb-home-naver-blog .hb-blog-heading{margin-bottom:6px!important}
+    #app #hb-home-cafe-preview{padding-top:8px!important;margin-top:8px!important}
+    #app #hb-home-cafe-preview>a{margin-top:8px!important}
+  }
+ `;
+ document.head.append(css);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1889,7 +1926,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
