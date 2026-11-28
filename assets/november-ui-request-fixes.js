@@ -544,15 +544,15 @@ function hbAddBandToSNS(){
   }
   link.href=url;link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label','하늘바람교회 네이버 밴드 열기');
-  link.style.cssText+=';display:flex!important;align-items:center!important;gap:14px!important;width:100%;box-sizing:border-box;text-decoration:none';
-  const icon=document.createElement('span');
-  icon.textContent='B';icon.setAttribute('aria-hidden','true');
-  icon.style.cssText='display:grid;flex:none;place-items:center;width:50px;height:50px;border-radius:12px;background:#03c75a;color:#fff;font-size:26px;font-weight:900;line-height:1';
-  const name=document.createElement('span');
-  name.textContent='네이버 밴드';name.style.cssText='flex:1;font-size:inherit;font-weight:700;color:inherit';
-  const arrow=document.createElement('span');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
-  arrow.style.cssText='font-size:26px;color:#9aafc0;font-weight:700;line-height:1';
-  link.replaceChildren(icon,name,arrow);
+  // Clone the Naver Blog item as-is so icon, spacing and arrow match exactly.
+  // Its icon already uses the B initial; only replace the label and destination.
+  for(const node of [link,...link.querySelectorAll('*')]){
+   for(const child of node.childNodes){
+    if(child.nodeType===3&&/네이버\\s*블로그/.test(child.textContent||'')){
+     child.textContent=child.textContent.replace(/네이버\\s*블로그/g,'네이버 밴드');
+    }
+   }
+  }
   row.insertAdjacentElement('afterend',copy);
  }
 }
