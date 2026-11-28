@@ -625,6 +625,74 @@ function hbMinimalSketchHeadings(){
  }`;
  document.head.append(style);
 }
+/* Unified compact edit controls and squared editorial-style content cards. */
+function hbEditorialHomeStyling(){
+ if(!document.getElementById('hb-editorial-home-style')){
+  const css=document.createElement('style');css.id='hb-editorial-home-style';
+  css.textContent=`
+  /* Compact upload icons: same 29px footprint as the hero upload button. */
+  #app a[href="/admin/bulletin.html"],
+  #app a[href="/admin.html#bulkVideo"],
+  #app a[href="/admin/vision-banner.html"],
+  #app a[href="/admin/vision-banner.html?position=home"],
+  #app #hb-video-board-actions a,
+  #app #hb-hero-banner-upload,
+  #app #hb-vision-2027 a[aria-label*="업로드"]{
+    box-sizing:border-box!important;width:29px!important;height:29px!important;
+    min-width:29px!important;min-height:29px!important;
+    max-width:29px!important;max-height:29px!important;
+    padding:0!important;display:inline-flex!important;
+    align-items:center!important;justify-content:center!important;
+    flex:0 0 29px!important;gap:0!important;
+    border:1px solid #d4e1e9!important;border-radius:4px!important;
+    background:#fff!important;color:#265477!important;
+    font-size:0!important;line-height:1!important;text-decoration:none!important;
+  }
+  #app a[href="/admin/bulletin.html"] svg,
+  #app a[href="/admin.html#bulkVideo"] svg,
+  #app a[href="/admin/vision-banner.html"] svg,
+  #app #hb-hero-banner-upload svg,
+  #app #hb-video-board-actions svg{
+    width:14px!important;height:14px!important;flex:none!important;
+  }
+  /* Straight, simple editorial rectangles; maintain content dimensions and colors. */
+  #app #hb-home-naver-blog .hb-blog-cards > a,
+  #app #hb-home-naver-blog .hb-blog-cards > a > img,
+  #app #hb-home-cafe-preview > a,
+  #app .home-video-six-grid > *,
+  #app .home-video-six-grid a,
+  #app .home-video-six-grid img,
+  #app .hb-home-video-aligned .home-video-six-grid > *,
+  #app #hb-vision-top-banner img,
+  #app #hb-vision-2027 img,
+  #app .hb-home-bulletin-preview,
+  #app .hb-home-bulletin-preview img{
+    border-radius:4px!important;
+  }
+  #app #hb-home-naver-blog .hb-blog-cards > a,
+  #app #hb-home-cafe-preview > a,
+  #app .home-video-six-grid > *{
+    box-shadow:none!important;
+  }
+  @media(max-width:700px){
+   #app #hb-home-naver-blog .hb-blog-cards > a,
+   #app #hb-home-cafe-preview > a{border-radius:4px!important}
+  }`;
+  document.head.append(css);
+ }
+ // Keep links keyboard-accessible and preserve their destinations.
+ const uploadLinks=[...document.querySelectorAll('#app a[href="/admin/bulletin.html"],#app a[href="/admin.html#bulkVideo"],#app a[href="/admin/vision-banner.html"],#app a[href="/admin/vision-banner.html?position=home"]')];
+ for(const link of uploadLinks){
+  const label=(link.textContent||'').replace(/\\s+/g,'').trim();
+  if(label==='업로드'||label==='주보업로드'){
+   if(!link.dataset.hbCompactUpload){
+    link.dataset.hbCompactUpload='1';
+    link.title=link.title||'업로드';link.setAttribute('aria-label',link.getAttribute('aria-label')||'업로드');
+    link.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
+   }
+  }
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -642,7 +710,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
