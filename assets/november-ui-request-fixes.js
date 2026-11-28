@@ -1023,15 +1023,16 @@ function hbCenteredPressBulletinTitles(){
    }
    @media(max-width:700px){
     html.hb-square-home #app #hb-press-preview .hb-press-head{
-     padding:0 66px 0 0!important;
-     min-height:48px!important;
+     display:block!important;padding:2px 0 26px!important;
+     min-height:0!important;
     }
     html.hb-square-home #app #hb-press-preview .hb-press-head h2{
-     margin-left:0!important;margin-right:auto!important;
-     width:100%!important;text-align:center!important;
+     display:block!important;width:100%!important;
+     text-align:center!important;
     }
     html.hb-square-home #app #hb-press-preview .hb-press-all{
-     right:0!important;font-size:12px!important;
+     right:0!important;top:auto!important;bottom:0!important;
+     transform:none!important;font-size:12px!important;
     }
    }
   `;
