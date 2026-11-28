@@ -335,8 +335,8 @@ function hbHeroBannerUploadButton(){
  const a=document.createElement('a');a.id='hb-hero-banner-upload';
  a.href='/admin/vision-banner.html?position=home';
  a.title='메인 영상 아래 배너 업로드';a.setAttribute('aria-label','메인 영상 아래 배너 업로드');
- a.style.cssText='position:absolute;bottom:20px;right:20px;z-index:50;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #cee0ec;border-radius:12px;background:rgba(255,255,255,.94);color:#215476;box-shadow:0 3px 13px rgba(0,0,0,.12);text-decoration:none;pointer-events:auto';
- a.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
+ a.style.cssText='position:absolute;bottom:20px;right:20px;z-index:50;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #cee0ec;border-radius:8px;background:rgba(255,255,255,.94);color:#215476;box-shadow:0 3px 13px rgba(0,0,0,.12);text-decoration:none;pointer-events:auto';
+ a.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
  hero.append(a);
 }
 
