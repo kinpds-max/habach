@@ -95,8 +95,10 @@ function press(){
  const headings=[...app.querySelectorAll('h2,h3,h4')];
  const schedule=headings.find(h=>/월간\s*교회일정|교회일정/.test(h.textContent||''));
  const bulletin=headings.find(h=>/이번\s*주\s*교회\s*주보/.test(h.textContent||''));
+ const blog=app.querySelector('#hb-home-naver-blog');
  const anchor=schedule||bulletin,holder=anchor&&(anchor.closest('section')||anchor.parentElement);
- if(holder&&holder.parentNode)holder.insertAdjacentElement(schedule?'afterend':'beforebegin',section);
+ if(blog&&blog.parentNode)blog.insertAdjacentElement('beforebegin',section);
+ else if(holder&&holder.parentNode)holder.insertAdjacentElement(schedule?'afterend':'beforebegin',section);
  else app.append(section);
 }
 function apply(){
