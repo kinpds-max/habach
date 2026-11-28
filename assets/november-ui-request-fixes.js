@@ -834,6 +834,19 @@ function hbAlignHomeContentEdges(){
      width:100%!important;max-width:none!important;
      box-sizing:border-box!important;border-radius:0!important;
    }
+   .hb-square-home #app .hb-mbmc-footer-banner{
+     box-sizing:border-box!important;
+     width:calc(100vw - 32px)!important;
+     max-width:1160px!important;
+     margin-left:auto!important;margin-right:auto!important;
+     position:relative!important;
+     left:50%!important;transform:translateX(-50%)!important;
+     border-radius:0!important;
+   }
+   .hb-square-home #app .hb-mbmc-footer-banner img{
+     width:100%!important;max-width:100%!important;height:auto!important;
+     border-radius:0!important;
+   }
    .hb-square-home #app #hb-press-preview{
      width:calc(100% - 32px)!important;max-width:1160px!important;
      box-sizing:border-box!important;border-radius:0!important;
