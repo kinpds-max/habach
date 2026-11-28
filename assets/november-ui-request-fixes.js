@@ -1225,8 +1225,8 @@ function hbMatchWorshipToBulletinWidth(){
  const headings=[...document.querySelectorAll('#app h2,#app h3,#app h4,#app h5,#app [class*="title"]')]
   .filter(h=>!h.closest('nav,footer,.page-grid,.article'));
  const findTitle=(pattern)=>headings.find(h=>{
-  const t=(h.textContent||'').replace(/\\s+/g,'').trim();
-  return pattern.test(t) && ![...h.children].some(c=>pattern.test((c.textContent||'').replace(/\\s+/g,'').trim()));
+  const t=(h.textContent||'').replace(/\s+/g,'').trim();
+  return pattern.test(t) && ![...h.children].some(c=>pattern.test((c.textContent||'').replace(/\s+/g,'').trim()));
  });
  const bulletin=findTitle(/^(이번주교회주보|이번주교회정보)$/);
  const worship=findTitle(/^(예배시간|예배시간안내|예배안내)$/);
@@ -1289,7 +1289,7 @@ function hbExpandActualWorshipPanel(){
  const headings=[...app.querySelectorAll('h2,h3,h4,h5,strong,[class*="title"]')];
  const heading=headings.find(el=>{
   if(el.closest('.page-grid,.article,#hb-canonical-bulletin-viewer'))return false;
-  return /^(예배시간|예배시간안내|예배안내)$/.test((el.textContent||'').replace(/\\s+/g,'').trim());
+  return /^(예배시간|예배시간안내|예배안내)$/.test((el.textContent||'').replace(/\s+/g,'').trim());
  });
  if(!heading)return;
  // Look for the actual ancestor that contains the table's first and last service.
@@ -1297,7 +1297,7 @@ function hbExpandActualWorshipPanel(){
  const candidates=[];
  let current=heading.parentElement;
  for(let i=0;current&&current!==app&&i<9;i++,current=current.parentElement){
-  const txt=(current.textContent||'').replace(/\\s+/g,'');
+  const txt=(current.textContent||'').replace(/\s+/g,'');
   if(!txt.includes('시편의예배')||!txt.includes('금요'))continue;
   if(txt.includes('월간교회일정')||txt.includes('이번주교회주보'))break;
   const rect=current.getBoundingClientRect();
