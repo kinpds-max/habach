@@ -1258,6 +1258,75 @@ function hbMatchWorshipToBulletinWidth(){
   if(Math.abs(target)<=150)panel.style.setProperty('left',target+'px','important');
  }
 }
+/* Correct the whole worship table panel, not its nested title strip. */
+function hbExpandActualWorshipPanel(){
+ if(!(!path()||path()==='home'||path()==='index'))return;
+ if(!document.getElementById('hb-actual-worship-expand-style')){
+  const style=document.createElement('style');style.id='hb-actual-worship-expand-style';
+  style.textContent=`
+   html.hb-square-home #app .hb-worship-outer-expanded{
+     box-sizing:border-box!important;min-width:0!important;
+     max-width:none!important;border-radius:0!important;
+     overflow:visible!important;
+   }
+   html.hb-square-home #app .hb-worship-outer-expanded *{
+     border-radius:0!important;
+   }
+   html.hb-square-home #app .hb-worship-outer-expanded > table,
+   html.hb-square-home #app .hb-worship-outer-expanded > div{
+     max-width:100%!important;
+   }
+  `;
+  document.head.append(style);
+ }
+ const app=document.getElementById('app');if(!app)return;
+ const bulletin=document.getElementById('hb-canonical-bulletin-viewer');
+ const reference=bulletin?.closest('section,article,[class*="bulletin"]')||document.getElementById('hb-bulletin-heading-row')?.parentElement;
+ if(!reference)return;
+ const referenceRect=reference.getBoundingClientRect();
+ if(referenceRect.width<220)return;
+ // Some versions render the worship headline as a div/span rather than h2.
+ const headings=[...app.querySelectorAll('h2,h3,h4,h5,strong,[class*="title"]')];
+ const heading=headings.find(el=>{
+  if(el.closest('.page-grid,.article,#hb-canonical-bulletin-viewer'))return false;
+  return /^(예배시간|예배시간안내|예배안내)$/.test((el.textContent||'').replace(/\\s+/g,'').trim());
+ });
+ if(!heading)return;
+ // Look for the actual ancestor that contains the table's first and last service.
+ // This avoids the previous bug where only the blue title/header was resized.
+ const candidates=[];
+ let current=heading.parentElement;
+ for(let i=0;current&&current!==app&&i<9;i++,current=current.parentElement){
+  const txt=(current.textContent||'').replace(/\\s+/g,'');
+  if(!txt.includes('시편의예배')||!txt.includes('금요'))continue;
+  if(txt.includes('월간교회일정')||txt.includes('이번주교회주보'))break;
+  const rect=current.getBoundingClientRect();
+  if(rect.width>130&&rect.height>230&&rect.width<=referenceRect.width+4)
+   candidates.push(current);
+ }
+ const panel=candidates[0];
+ if(!panel)return;
+ panel.classList.add('hb-worship-outer-expanded');
+ const before=panel.getBoundingClientRect();
+ const targetWidth=Math.round(referenceRect.width);
+ if(Math.abs(before.width-targetWidth)>1){
+  panel.style.setProperty('width',targetWidth+'px','important');
+  panel.style.setProperty('min-width',targetWidth+'px','important');
+  panel.style.setProperty('max-width',targetWidth+'px','important');
+ }
+ // Shift by the precise difference in outer left edges, not by header padding.
+ const after=panel.getBoundingClientRect();
+ const delta=referenceRect.left-after.left;
+ if(Math.abs(delta)>1){
+  const prior=parseFloat(panel.style.getPropertyValue('left'))||0;
+  const newLeft=Math.round(prior+delta);
+  if(Math.abs(newLeft)<250){
+   panel.style.setProperty('position','relative','important');
+   panel.style.setProperty('left',newLeft+'px','important');
+  }
+ }
+}
+
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1275,7 +1344,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbCenterWorshipBulletinCalendar();hbMatchWorshipToBulletinWidth();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbCenterWorshipBulletinCalendar();hbMatchWorshipToBulletinWidth();hbExpandActualWorshipPanel();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
