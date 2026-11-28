@@ -1713,12 +1713,12 @@ function hbReorderMainSections(){
  const app=document.getElementById('app');if(!app)return;
  const press=app.querySelector('#hb-press-preview');
  const blog=app.querySelector('#hb-home-naver-blog');
- if(press&&blog&&!press.contains(blog)&&!blog.contains(press)&&press.parentNode===blog.parentNode&&press.nextElementSibling!==blog){
+ if(press&&blog&&!press.contains(blog)&&!blog.contains(press)&&press.nextElementSibling!==blog){
   blog.parentNode.insertBefore(press,blog);
  }
  // Move only an independently rendered bulletin section, never an ancestor
  // containing the worship table, calendar, blog or other homepage content.
- const poster=app.querySelector('.hb-mbmc-footer-banner')||app.querySelector('#hb-vision-2027');
+ const poster=document.querySelector('.hb-mbmc-footer-banner')||document.querySelector('#hb-vision-2027');
  const viewer=app.querySelector('#hb-canonical-bulletin-viewer');
  const heading=app.querySelector('#hb-bulletin-heading-row');
  if(!poster||!viewer||!heading)return;
@@ -1734,14 +1734,20 @@ function hbReorderMainSections(){
   if(n.contains(heading)&&isSafe(n)&&n.matches('section,article,.card,[class*="bulletin"]')){bulletin=n;break}
  }
  if(!bulletin)return;
- if(bulletin===poster.previousElementSibling)return;
- // Place the existing synced viewer immediately before the lower poster
- // while preserving its buttons, handlers and upload links.
- if(poster.parentNode===bulletin.parentNode)poster.before(bulletin);
- else{
-  // Different DOM nesting may contain unrelated content. Avoid breaking the page.
-  const host=poster.parentNode;
-  if(host===app && bulletin.parentNode===app)host.insertBefore(bulletin,poster);
+ // Keep the original synchronized viewer and its upload controls intact.
+ if(app.contains(poster)){
+  // Find the outermost poster container that is still inside the home app.
+  let insertion=poster;
+  while(insertion.parentElement&&insertion.parentElement!==app&&
+        !insertion.parentElement.contains(bulletin)){
+    insertion=insertion.parentElement;
+  }
+  if(insertion!==bulletin&&insertion.previousElementSibling!==bulletin&&
+     !bulletin.contains(insertion))insertion.before(bulletin);
+ }else{
+  // The lower poster is placed outside #app in some site builds.
+  // The last child of the home app is immediately above that footer area.
+  if(bulletin.parentElement!==app||bulletin!==app.lastElementChild)app.append(bulletin);
  }
 }
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
