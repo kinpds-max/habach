@@ -954,6 +954,40 @@ function hbVideoAlignedMobileEdges(){
  if(document.documentElement.style.getPropertyValue('--hb-video-side')!==value)
   document.documentElement.style.setProperty('--hb-video-side',value);
 }
+/* Square only homepage content buttons; preserve navigation and music controls. */
+function hbSquareHomeButtons(){
+ if(document.getElementById('hb-square-home-buttons'))return;
+ const style=document.createElement('style');style.id='hb-square-home-buttons';
+ style.textContent=`
+ html.hb-square-home #app button,
+ html.hb-square-home #app input[type="button"],
+ html.hb-square-home #app input[type="submit"],
+ html.hb-square-home #app .btn,
+ html.hb-square-home #app .btn-more,
+ html.hb-square-home #app .btn-primary,
+ html.hb-square-home #app .btn-outline,
+ html.hb-square-home #app a[class*="btn"],
+ html.hb-square-home #app a[class*="button"],
+ html.hb-square-home #app [role="button"],
+ html.hb-square-home #app #hb-home-cafe-preview>a span:last-child,
+ html.hb-square-home #app #hb-hero-banner-upload,
+ html.hb-square-home #app #hb-footer-banner-upload,
+ html.hb-square-home #app #hb-video-board-actions a,
+ html.hb-square-home #app .hb-home-press-more,
+ html.hb-square-home #app [class*="bulletin"] button,
+ html.hb-square-home #app [class*="calendar"] button,
+ html.hb-square-home #app [class*="schedule"] button,
+ html.hb-square-home #app [class*="pagination"] button{
+  border-radius:0!important;
+ }
+ html.hb-square-home footer .footer-brand a:has(img),
+ html.hb-square-home footer a:has(>img[alt*="하늘바람"]),
+ html.hb-square-home footer a:has(>img[alt*="미션브릿지"]){
+  border-radius:0!important;
+ }
+ `;
+ document.head.append(style);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -971,7 +1005,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
