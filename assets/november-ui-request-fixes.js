@@ -1406,7 +1406,7 @@ function hbReplaceWorshipWithFreshTable(){
   return out;
  };
  const shared=ancestors(heading).filter(node=>node.contains(first)&&node.contains(last)&&node.getBoundingClientRect().height>280);
- const calendarPattern=/월간\\s*교회일정|교회\\s*일정|2026년\\s*11월/;
+ const calendarPattern=/월간\s*교회일정|교회\s*일정|2026년\s*11월/;
  const includesCalendar=(node)=>!!node && (calendarPattern.test(node.textContent||'') ||
     !!node.querySelector('[class*="calendar"],[id*="calendar"]'));
  // A previous version hid a shared parent, accidentally taking the calendar with it.
