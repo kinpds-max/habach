@@ -82,7 +82,7 @@
     "url": "http://www.sknews.org/news/view.asp?idx=13789",
     "body": "이 보도자료의 언론사 원문 주소는 등록되어 있지만, 기사 사진과 본문은 아직 확보하지 못했습니다.\n\n아래 ‘기사 원문 보기’에서 해당 언론사 페이지를 열 수 있습니다. 실제 기사 화면이나 사진을 제공해 주시면 이 게시판에 내용을 추가하겠습니다.",
     "contentStatus": "pending-source",
-    "displayOrder": 4
+    "displayOrder": 7
   },
   {
     "source": "김포 지역 언론",
@@ -92,7 +92,7 @@
     "url": "http://www.kiyln.kr/bbs/board.php?bo_table=admini&wr_id=22695",
     "body": "이 보도자료의 언론사 원문 주소는 등록되어 있지만, 기사 사진과 본문은 아직 확보하지 못했습니다.\n\n아래 ‘기사 원문 보기’에서 해당 언론사 페이지를 열 수 있습니다. 실제 기사 화면이나 사진을 제공해 주시면 이 게시판에 내용을 추가하겠습니다.",
     "contentStatus": "pending-source",
-    "displayOrder": 7
+    "displayOrder": 8
   },
   {
     "source": "김포TV",
@@ -102,7 +102,7 @@
     "url": "http://tvgbs.com/detail.php?number=24770",
     "body": "이 보도자료의 언론사 원문 주소는 등록되어 있지만, 기사 사진과 본문은 아직 확보하지 못했습니다.\n\n아래 ‘기사 원문 보기’에서 해당 언론사 페이지를 열 수 있습니다. 실제 기사 화면이나 사진을 제공해 주시면 이 게시판에 내용을 추가하겠습니다.",
     "contentStatus": "pending-source",
-    "displayOrder": 8
+    "displayOrder": 9
   },
   {
     "source": "김포시종합사회복지관",
@@ -139,6 +139,6 @@
     "url": "https://m.gpsimin.com/34626",
     "body": "이 보도자료의 언론사 원문 주소는 등록되어 있지만, 기사 사진과 본문은 아직 확보하지 못했습니다.\n\n아래 ‘기사 원문 보기’에서 해당 언론사 페이지를 열 수 있습니다. 실제 기사 화면이나 사진을 제공해 주시면 이 게시판에 내용을 추가하겠습니다.",
     "contentStatus": "pending-source",
-    "displayOrder": 9
+    "displayOrder": 10
   }
 ]
