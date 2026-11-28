@@ -302,7 +302,7 @@ function hbVisionBanner(){
  const img=document.createElement('img');
  img.src='https://veghdecosrimscedkrdo.supabase.co/storage/v1/object/public/habach-bulletins/admin/site-vision-banner?v='+Date.now();
  img.alt='2027 VISION 다시, 신앙생활!';img.loading='lazy';
- img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:6px';
+ img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:0';
  img.onerror=()=>{img.remove()};
  el.append(action,img);old.before(el);
 }
@@ -317,7 +317,7 @@ function hbTopVisionBanner(){
  }
  const section=document.createElement('section');
  section.id='hb-vision-top-banner';
- section.style.cssText='display:none;box-sizing:border-box;width:100%;max-width:1180px;padding:0 16px;margin:18px auto 12px';
+ section.style.cssText='display:none;box-sizing:border-box;width:100%;max-width:none;padding:0;margin:0 auto 0;line-height:0;overflow:hidden';
  const img=document.createElement('img');
  img.alt='하늘바람교회 메인 영상 아래 비전 배너';img.loading='eager';img.decoding='async';
  img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:6px';
@@ -599,6 +599,32 @@ function hbUnifyHomeSectionHeaders(){
   }
  }
 }
+/* Architectural pencil-stroke heading detail, no cloud graphics or boxed decorations. */
+function hbMinimalSketchHeadings(){
+ if(document.getElementById('hb-minimal-sketch-headings'))return;
+ const style=document.createElement('style');style.id='hb-minimal-sketch-headings';
+ style.textContent=`
+ #app #hb-home-naver-blog .hb-blog-heading h2,
+ #app #hb-home-cafe-preview .hb-cafe-heading h2,
+ #app .hb-home-video-aligned .home-video-six-header h2{
+   position:relative!important;display:inline-block!important;
+   padding-bottom:8px!important;isolation:isolate;
+ }
+ #app #hb-home-naver-blog .hb-blog-heading h2::after,
+ #app #hb-home-cafe-preview .hb-cafe-heading h2::after,
+ #app .hb-home-video-aligned .home-video-six-header h2::after{
+   content:"";position:absolute;left:27%;bottom:1px;width:46%;height:2px;
+   background:#90aab8;opacity:.43;transform:rotate(-1.1deg);
+   border-radius:40% 60% 55% 45%;pointer-events:none;
+ }
+ #app #hb-vision-top-banner{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ #app #hb-vision-top-banner img{display:block!important;width:100%!important;height:auto!important;border-radius:0!important}
+ @media(max-width:700px){
+   #app #hb-home-naver-blog .hb-blog-heading,
+   #app #hb-home-cafe-preview .hb-cafe-heading{padding-top:12px!important}
+ }`;
+ document.head.append(style);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -616,7 +642,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
