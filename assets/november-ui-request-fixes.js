@@ -1406,12 +1406,24 @@ function hbReplaceWorshipWithFreshTable(){
   return out;
  };
  const shared=ancestors(heading).filter(node=>node.contains(first)&&node.contains(last)&&node.getBoundingClientRect().height>280);
- const root=shared[0];
+ const calendarPattern=/월간\\s*교회일정|교회\\s*일정|2026년\\s*11월/;
+ const includesCalendar=(node)=>!!node && (calendarPattern.test(node.textContent||'') ||
+    !!node.querySelector('[class*="calendar"],[id*="calendar"]'));
+ // A previous version hid a shared parent, accidentally taking the calendar with it.
+ for(const section of app.querySelectorAll('[style*="display: none"],[style*="display:none"]')){
+  if(section.id==='hb-new-worship-2026')continue;
+  if(includesCalendar(section)&&/예배시간|시편의 예배/.test(section.textContent||'')){
+   section.style.removeProperty('display');
+  }
+ }
+ const root=shared.find(n=>!includesCalendar(n))||null;
  if(!root){
   // On older builds the blue heading and the table body are siblings.
   const headingBox=ancestors(heading).find(n=>n.getBoundingClientRect().height>40&&n.getBoundingClientRect().height<200&&n.getBoundingClientRect().width>170);
   const rowBox=ancestors(first).find(n=>n.contains(last)&&n.getBoundingClientRect().height>280);
   if(!headingBox||!rowBox||headingBox.contains(rowBox)||rowBox.contains(headingBox))return;
+  // Never hide any container that includes the monthly calendar or event list.
+  if(includesCalendar(headingBox)||includesCalendar(rowBox))return;
   if(!document.getElementById('hb-new-worship-2026')){
    const section=document.createElement('section');section.id='hb-new-worship-2026';
    headingBox.parentElement.insertBefore(section,headingBox);
