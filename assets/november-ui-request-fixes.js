@@ -599,7 +599,24 @@ function hbUnifyHomeSectionHeaders(){
   }
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders()})}
+/* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
+function hbNormalizeFooterCredit(){
+ const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
+ if(!root)return;
+ const matcher=/홈페이지\s*[·ㆍ/]\s*프로그램\s*[·ㆍ/]\s*홍보\s*하맘컨텐츠\s*1660[-–]1195/;
+ const els=[...root.querySelectorAll('a,strong,b,span,p,small,div')];
+ for(const el of els){
+  if(el.querySelector('[data-hb-footer-credit-regular]'))continue;
+  const txt=(el.textContent||'').trim();
+  if(!matcher.test(txt))continue;
+  // Prefer the innermost element so nearby footer text is unaffected.
+  if([...el.children].some(child=>matcher.test(child.textContent||'')))continue;
+  el.style.setProperty('font-weight','400','important');
+  for(const bold of el.querySelectorAll('b,strong'))bold.style.setProperty('font-weight','400','important');
+  el.dataset.hbFooterCreditRegular='1';
+ }
+}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
