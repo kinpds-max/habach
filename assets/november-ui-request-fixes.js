@@ -1582,6 +1582,76 @@ function hbUsePressHeadingTypography(){
   heading.classList.add('hb-press-matched-heading');
  }
 }
+function hbMonthlyTitleAndControls(){
+ const p=location.hash.replace(/^#\/?/,'').split(/[?&]/)[0];
+ if(p&&p!=='home'&&p!=='index')return;
+ const root=document.getElementById('app');if(!root)return;
+ if(!document.getElementById('hb-monthly-head-layout-2026')){
+  const style=document.createElement('style');style.id='hb-monthly-head-layout-2026';
+  style.textContent=`
+   #app .hb-monthly-title-row-unified{
+     width:100%!important;display:flex!important;flex-direction:column!important;
+     align-items:center!important;justify-content:center!important;
+     gap:10px!important;box-sizing:border-box!important;
+     padding:14px 12px 12px!important;text-align:center!important;
+   }
+   #app .hb-monthly-title-row-unified .hb-monthly-title-unified{
+     display:block!important;width:100%!important;flex:0 0 auto!important;
+     margin:0!important;padding:0!important;
+     font-family:inherit!important;font-size:clamp(22px,3vw,29px)!important;
+     font-weight:800!important;line-height:1.35!important;
+     letter-spacing:-.025em!important;color:#244967!important;
+     text-align:center!important;word-break:keep-all!important;
+   }
+   #app .hb-monthly-title-row-unified .hb-monthly-controls-unified{
+     display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+     justify-content:center!important;gap:12px!important;
+     width:100%!important;max-width:100%!important;
+     margin:0 auto!important;padding:0!important;
+     position:static!important;transform:none!important;
+   }
+   #app .hb-monthly-controls-unified button{
+     position:static!important;transform:none!important;
+     flex:0 0 auto!important;border-radius:0!important;
+     width:34px!important;height:34px!important;min-width:34px!important;
+     padding:0!important;
+   }
+   @media(max-width:700px){
+    #app .hb-monthly-title-row-unified{padding:12px 8px!important;gap:9px!important}
+    #app .hb-monthly-controls-unified{gap:9px!important}
+   }
+  `;
+  document.head.append(style);
+ }
+ const text=n=>(n?.textContent||'').replace(/\s+/g,'').trim();
+ const heading=[...root.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"]')]
+  .find(n=>/^(월간교회일정|교회일정)$/.test(text(n))&&!n.closest('nav,footer,.page-grid,.article'));
+ if(!heading)return;
+ let header=heading.parentElement;
+ for(let depth=0;header&&header!==root&&depth<5;header=header.parentElement,depth++){
+  if(header.querySelectorAll('button').length>=2 && /20\d{2}년\s*\d{1,2}월/.test(header.textContent||''))break;
+ }
+ if(!header||header===root)return;
+ heading.classList.add('hb-monthly-title-unified');
+ header.classList.add('hb-monthly-title-row-unified');
+ // Use existing monthly controls, keeping their click handlers and displayed date.
+ const children=[...header.children].filter(n=>n!==heading);
+ let nav=children.find(n=>n.querySelectorAll('button').length>=2 && /20\d{2}년/.test(n.textContent||''));
+ if(!nav){
+  nav=header.querySelector('.hb-monthly-controls-unified');
+ }
+ if(!nav){
+  nav=document.createElement('div');
+  nav.className='hb-monthly-controls-unified';
+  const other=[...header.children].filter(n=>n!==heading);
+  for(const child of other)nav.appendChild(child);
+  header.appendChild(nav);
+ }else nav.classList.add('hb-monthly-controls-unified');
+ if(nav.contains(heading)){
+  nav.classList.remove('hb-monthly-controls-unified');
+  return;
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1599,7 +1669,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
