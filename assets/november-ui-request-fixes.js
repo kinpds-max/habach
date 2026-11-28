@@ -1733,8 +1733,7 @@ function hbMatchWorshipCalendarHeadingSize(){
   if(el.closest('nav,footer,.article,.page-grid'))continue;
   if(!exact.test(norm(el)))continue;
   if([...el.children].some(child=>exact.test(norm(child))))continue;
-  const reduced=/^(예배시간|예배시간안내|예배안내|월간교회일정|교회일정)$/.test(norm(el));
-  const desired=reduced?Math.max(16,parseFloat(size)-3)+'px':size;
+  const desired=size;
   if(el.style.getPropertyValue('font-size')!==desired||el.style.getPropertyPriority('font-size')!=='important')
    el.style.setProperty('font-size',desired,'important');
   if(el.style.getPropertyValue('text-align')!=='center')
@@ -1925,6 +1924,94 @@ function hbTightenBlogCafeGaps(){
  `;
  document.head.append(css);
 }
+/* All homepage section headings follow the existing video heading treatment. */
+function hbHomeVideoTitleStyle(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const app=document.getElementById('app');if(!app)return;
+ const reference=app.querySelector('.home-video-six-header h2');
+ const titlePattern=/^(이번주교회주보|이번주교회정보|예배시간|예배시간안내|예배안내|월간교회일정|교회일정|언론속하늘바람교회|하늘바람교회블로그최신글|하늘바람교회카페포토갤러리|하늘바람교회영상)$/;
+ const norm=el=>(el?.textContent||'').replace(/\s+/g,'').trim();
+ for(const el of app.querySelectorAll('h1,h2,h3,h4,h5,strong,.hb-monthly-title-unified')){
+  if(el.closest('nav,footer,.article,.page-grid')||!titlePattern.test(norm(el))||[...el.children].some(c=>titlePattern.test(norm(c))))continue;
+  el.classList.add('hb-home-video-style-title');
+  if(reference&&el!==reference){
+   const size=getComputedStyle(reference).fontSize;
+   if(el.style.getPropertyValue('font-size')!==size)el.style.setProperty('font-size',size,'important');
+  }
+ }
+ const viewer=app.querySelector('#hb-canonical-bulletin-viewer');
+ const bulletinRow=app.querySelector('#hb-bulletin-heading-row');
+ if(viewer&&bulletinRow){
+  for(let n=viewer.parentElement;n&&n!==app;n=n.parentElement){
+   if(n.contains(bulletinRow)){
+    if(!n.querySelector('#hb-new-worship-2026,#hbSharedHomeCalendar,.home-video-six'))n.classList.add('hb-home-bulletin-title-panel');
+    break;
+   }
+  }
+ }
+ if(document.getElementById('hb-video-heading-uniform-v1'))return;
+ const css=document.createElement('style');css.id='hb-video-heading-uniform-v1';
+ css.textContent=`
+  html #app .hb-home-video-style-title{
+   position:relative!important;display:block!important;width:fit-content!important;max-width:100%!important;
+   margin:0 auto!important;padding:0 0 5px!important;min-height:0!important;height:auto!important;
+   background:transparent!important;border:0!important;color:#314e66!important;font-weight:800!important;
+   line-height:1.25!important;letter-spacing:-.025em!important;text-align:center!important;word-break:keep-all!important;
+  }
+  html #app .hb-home-video-style-title::after{
+   content:""!important;position:absolute!important;left:27%!important;bottom:0!important;width:46%!important;height:2px!important;
+   background:#90aab8!important;opacity:.43!important;transform:rotate(-1.1deg)!important;
+   border-radius:40% 60% 55% 45%!important;pointer-events:none!important;
+  }
+  html #app .hb-home-bulletin-title-panel,
+  html #app #hb-new-worship-2026,
+  html #app #hbSharedHomeCalendar,
+  html #app .hb-monthly-square-panel:has(>.hc-heading){
+   background:#fff!important;border:0!important;box-shadow:none!important;overflow:visible!important;
+  }
+  html #app .hb-home-bulletin-title-panel #hb-bulletin-heading-row{
+   position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;
+   background:#fff!important;border:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+   padding:0 34px!important;margin:0 0 18px!important;
+  }
+  html #app .hb-home-bulletin-title-panel #hb-bulletin-heading-row h2{flex:0 1 auto!important}
+  html #app .hb-home-bulletin-title-panel #hb-bulletin-actions{
+   position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;
+  }
+  html #app .hb-home-bulletin-title-panel #hb-canonical-bulletin-viewer{
+   background:#f6f9fd!important;border:1px solid #dce6ed!important;box-sizing:border-box!important;margin-top:18px!important;
+  }
+  html #app #hb-new-worship-2026>.hb-new-worship-title{
+   display:block!important;background:transparent!important;min-height:0!important;margin:0 auto 18px!important;padding:0 0 5px!important;
+  }
+  html #app #hb-new-worship-2026>.hb-new-worship-row{
+   background:#f6f9fd!important;border-left:1px solid #dce6ed!important;border-right:1px solid #dce6ed!important;
+  }
+  html #app #hb-new-worship-2026>.hb-new-worship-row:last-child{border-bottom:1px solid #dce6ed!important}
+  html #app .home-bottom #hbSharedHomeCalendar .hc-heading,
+  html #app #hbSharedHomeCalendar .hc-heading,
+  html #app .home-bottom .hc-heading.hb-monthly-title-row-unified{
+   display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+   align-items:center!important;justify-content:flex-start!important;gap:18px!important;
+   height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+   box-sizing:border-box!important;width:100%!important;padding:0 0 12px!important;margin:0!important;
+   background:#fff!important;background-color:#fff!important;border:0!important;
+  }
+  html #app #hbSharedHomeCalendar .hc-switch,
+  html #app .home-bottom .hc-heading .hb-monthly-controls-unified{
+   display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;
+   align-items:center!important;gap:8px!important;width:100%!important;max-width:none!important;
+   height:auto!important;min-height:34px!important;max-height:none!important;
+   margin:0!important;padding:0 8px!important;box-sizing:border-box!important;overflow:visible!important;
+  }
+  html #app #hbSharedHomeCalendar .hc-switch>button:first-of-type{grid-column:1!important;grid-row:1!important;justify-self:start!important}
+  html #app #hbSharedHomeCalendar .hc-switch>button:last-of-type{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+  html #app #hbSharedHomeCalendar .hc-switch>strong{grid-column:2!important;grid-row:1!important;text-align:center!important;font-size:14px!important;min-width:0!important}
+  html #app #hbSharedHomeCalendar .hc-weekdays,html #app #hbSharedHomeCalendar .hb-cal-days{background:#f6f9fd!important}
+  html #app #hb-press-preview .hb-press-head{background:transparent!important;border:0!important}
+ `;
+ document.head.append(css);
+}
 function hbForceSquareCalendarCorners(){
  const route=path();if(route&&route!=='home'&&route!=='index')return;
  const app=document.getElementById('app');if(!app)return;
@@ -1989,7 +2076,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbForceSquareCalendarCorners();hbFooterVision();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbForceSquareCalendarCorners();hbFooterVision();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
