@@ -793,6 +793,81 @@ function hbSquareHomeCards(){
  `;
  document.head.append(sheet);
 }
+/* A single left/right grid for all editorial homepage boxes on mobile and desktop. */
+function hbAlignHomeContentEdges(){
+ const home=!path()||path()==='home';
+ if(!home)return;
+ if(!document.getElementById('hb-home-equal-edges-20261129')){
+  const sheet=document.createElement('style');sheet.id='hb-home-equal-edges-20261129';
+  sheet.textContent=`
+   .hb-square-home #app .hb-edge-aligned-home{
+     width:calc(100% - 32px)!important;
+     max-width:1160px!important;
+     box-sizing:border-box!important;
+     margin-left:auto!important;margin-right:auto!important;
+     border-radius:0!important;
+     min-width:0!important;
+   }
+   .hb-square-home #app .hb-edge-aligned-home .card,
+   .hb-square-home #app .hb-edge-aligned-home .news-bulletin,
+   .hb-square-home #app .hb-edge-aligned-home img,
+   .hb-square-home #app .hb-edge-aligned-home [class*="event-card"],
+   .hb-square-home #app .hb-edge-aligned-home [class*="schedule-card"],
+   .hb-square-home #app .hb-edge-aligned-home [class*="calendar-card"],
+   .hb-square-home #app .hb-edge-aligned-home [class*="preview"],
+   .hb-square-home #app .hb-edge-aligned-home [class*="bulletin"]{
+     border-radius:0!important;
+   }
+   .hb-square-home #app .hb-edge-aligned-home [class*="event-card"],
+   .hb-square-home #app .hb-edge-aligned-home [class*="schedule-card"]{
+     box-shadow:none!important;
+   }
+   .hb-square-home #app #hb-home-naver-blog,
+   .hb-square-home #app #hb-home-cafe-preview{
+     box-sizing:border-box!important;width:calc(100% - 32px)!important;
+     max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;
+     padding-left:0!important;padding-right:0!important;
+   }
+   .hb-square-home #app #hb-home-cafe-preview>a,
+   .hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
+   .hb-square-home #app #hb-home-naver-blog .hb-blog-cards>a{
+     width:100%!important;max-width:none!important;
+     box-sizing:border-box!important;border-radius:0!important;
+   }
+   .hb-square-home #app #hb-press-preview{
+     width:calc(100% - 32px)!important;max-width:1160px!important;
+     box-sizing:border-box!important;border-radius:0!important;
+   }
+   @media(max-width:700px){
+     .hb-square-home #app .hb-edge-aligned-home{
+       width:calc(100vw - 32px)!important;
+       max-width:calc(100vw - 32px)!important;
+     }
+   }
+  `;
+  document.head.append(sheet);
+ }
+ // Restrict reflow to independently titled sections; never resize the hero or nav.
+ const titles=['이번주 교회주보','이번 주 교회주보','예배시간','월간 교회일정'];
+ for(const heading of document.querySelectorAll('#app h2,#app h3,#app h4')){
+  const txt=(heading.textContent||'').replace(/\\s+/g,'').trim();
+  if(!titles.some(name=>name.replace(/\\s+/g,'')===txt))continue;
+  // Find the closest bounded, independently-rendered section or panel.
+  let panel=heading.closest('section');
+  if(!panel || panel.id==='app'){
+    let el=heading.parentElement;
+    while(el&&el.id!=='app'){
+      if(el.matches('.card,.news-bulletin,[class*="schedule"],[class*="calendar"],[class*="bulletin"]')){panel=el;break;}
+      el=el.parentElement;
+    }
+  }
+  if(!panel||panel.id==='app'||panel.id==='hero')continue;
+  // A section containing several unrelated page headings must not be stretched.
+  const unrelated=[...panel.querySelectorAll('h2,h3')].filter(h=>/블로그 최신글|카페 포토갤러리|하늘바람교회 영상|언론 속/.test(h.textContent||''));
+  if(unrelated.length)continue;
+  panel.classList.add('hb-edge-aligned-home');
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -810,7 +885,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
