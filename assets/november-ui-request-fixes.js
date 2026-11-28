@@ -1079,6 +1079,57 @@ function hbSquareWorshipAndCalendar(){
   if(panel&&panel.id!=='app'&&panel.id!=='hero')panel.classList.add('hb-worship-calendar-square');
  }
 }
+/* Make weekly bulletin, worship information and the following section titles consistent. */
+function hbUnifyInformationHeadings(){
+ if(!document.getElementById('hb-unify-info-headings-20261129')){
+  const css=document.createElement('style');css.id='hb-unify-info-headings-20261129';
+  css.textContent=`
+   html.hb-square-home #app .hb-info-unified-title{
+     box-sizing:border-box!important;display:block!important;width:100%!important;
+     margin:0!important;padding:0!important;font-size:clamp(22px,3vw,29px)!important;
+     line-height:1.35!important;font-weight:800!important;color:#244967!important;
+     letter-spacing:-.025em!important;text-align:center!important;word-break:keep-all!important;
+   }
+   html.hb-square-home #app .hb-info-unified-title-wrap{
+     box-sizing:border-box!important;position:relative!important;
+     display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+     justify-content:center!important;min-height:60px!important;
+     padding:12px 48px!important;text-align:center!important;
+   }
+   html.hb-square-home #app .hb-info-unified-title-wrap>a[aria-label*="업로드"],
+   html.hb-square-home #app .hb-info-unified-title-wrap>a[title*="업로드"],
+   html.hb-square-home #app .hb-info-unified-title-wrap>#hb-video-board-actions{
+     position:absolute!important;right:10px!important;top:50%!important;
+     transform:translateY(-50%)!important;
+   }
+   html.hb-square-home #app .hb-info-unified-title-wrap .hb-info-month-controls{
+     width:100%!important;display:flex!important;justify-content:center!important;
+     align-items:center!important;gap:12px!important;margin:10px auto 0!important;
+   }
+   @media(max-width:700px){
+     html.hb-square-home #app .hb-info-unified-title-wrap{
+       padding:12px 36px!important;min-height:58px!important;
+     }
+   }
+  `;
+  document.head.append(css);
+ }
+ const re=/^(?:이번주교회주보|이번주교회정보|예배시간|예배시간안내|월간교회일정|교회일정)$/;
+ for(const heading of document.querySelectorAll('#app h1,#app h2,#app h3,#app h4')){
+  const t=(heading.textContent||'').replace(/\\s+/g,'').trim();
+  if(!re.test(t)||heading.closest('.page-grid,.article'))continue;
+  heading.classList.add('hb-info-unified-title');
+  const parent=heading.parentElement;
+  if(!parent||parent.id==='app')continue;
+  parent.classList.add('hb-info-unified-title-wrap');
+  // Month navigation belongs below the centered month title, not beside it.
+  if(/^(월간교회일정|교회일정)$/.test(t)){
+   for(const child of [...parent.children]){
+    if(child!==heading&&child.querySelector('button'))child.classList.add('hb-info-month-controls');
+   }
+  }
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1096,7 +1147,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
