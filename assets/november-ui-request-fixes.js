@@ -1344,9 +1344,23 @@ function hbFixWorshipOuterGeometry(){
  }
  if(!candidates.length)return;
  const panel=candidates[candidates.length-1];
- const gutter=window.innerWidth<=700?16:Math.max(16,(window.innerWidth-1160)/2);
- const targetWidth=Math.round(window.innerWidth-2*gutter);
- const targetLeft=gutter;
+ let targetLeft=window.innerWidth<=700?16:Math.max(16,(window.innerWidth-1160)/2);
+ let targetWidth=Math.round(window.innerWidth-2*targetLeft);
+ // Prefer the adjacent monthly-calendar panel's actual rendered edges.
+ const calHeading=descendants.find(el=>/^(월간교회일정|교회일정)$/.test(norm(el.textContent))&&!el.closest('nav,footer,.page-grid,.article'));
+ if(calHeading){
+  const options=[];
+  for(let node=calHeading.parentElement,i=0;node&&node!==app&&i<12;node=node.parentElement,i++){
+   const t=norm(node.textContent);
+   if(t.includes('예배시간')||t.includes('이번주교회주보'))break;
+   const rect=node.getBoundingClientRect();
+   if(rect.width>=200&&rect.width<=window.innerWidth-20&&rect.height>350)options.push(rect);
+  }
+  if(options.length){
+   const widest=options.reduce((best,rect)=>rect.width>best.width?rect:best);
+   targetLeft=widest.left;targetWidth=Math.round(widest.width);
+  }
+ }
  panel.classList.add('hb-true-worship-panel');
  const previous=panel.dataset.hbV5Position||'';
  const intended=targetWidth+'|'+Math.round(targetLeft);
