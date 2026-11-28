@@ -1909,6 +1909,44 @@ function hbTightenBlogCafeGaps(){
  `;
  document.head.append(css);
 }
+function hbForceSquareCalendarCorners(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const app=document.getElementById('app');if(!app)return;
+ const norm=n=>(n?.textContent||'').replace(/\s+/g,'').trim();
+ const heading=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,span,[class*="title"]')]
+  .find(el=>/^(월간교회일정|교회일정)$/.test(norm(el)) &&
+    !el.closest('nav,footer,.article,.page-grid') &&
+    ![...el.children].some(x=>/^(월간교회일정|교회일정)$/.test(norm(x))));
+ if(!heading)return;
+ const safe=n=>!n.querySelector('#hb-new-worship-2026,#hb-canonical-bulletin-viewer,#hb-home-naver-blog,#hb-home-cafe-preview,#hb-press-preview') &&
+  !/이번주교회주보|예배시간안내|언론속하늘바람교회/.test(norm(n));
+ const ancestors=[];
+ for(let n=heading.parentElement,i=0;n&&n!==app&&i<12;n=n.parentElement,i++){
+  if(!safe(n))break;
+  ancestors.push(n);
+ }
+ if(!ancestors.length)return;
+ // Choose the outer calendar box, including the monthly grid and event details, 
+ // rather than the small title wrapper which earlier patches selected.
+ const calendarHints='table,[role="grid"],[role="gridcell"],[class*="calendar"],[class*="month"],[class*="day-grid"]';
+ const region=ancestors.filter(n=>n.querySelector(calendarHints) &&
+  n.getBoundingClientRect().height>230).pop()||
+  ancestors.filter(n=>n.getBoundingClientRect().height>250).pop()||
+  ancestors[ancestors.length-1];
+ if(!region)return;
+ const all=[region,...region.querySelectorAll('*')];
+ for(const el of all){
+  if(el.style.getPropertyValue('border-radius')!=='0px'||
+     el.style.getPropertyPriority('border-radius')!=='important')
+    el.style.setProperty('border-radius','0px','important');
+ }
+ // Include the outer parent if its frame is the same calendar card.
+ const parent=region.parentElement;
+ if(parent&&parent!==app&&safe(parent) &&
+    Math.abs(parent.getBoundingClientRect().width-region.getBoundingClientRect().width)<8 &&
+    parent.getBoundingClientRect().height-region.getBoundingClientRect().height<90)
+  parent.style.setProperty('border-radius','0px','important');
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1926,7 +1964,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbForceSquareCalendarCorners();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
