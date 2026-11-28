@@ -2219,11 +2219,32 @@ function hbForceSquareCalendarCorners(){
 function hbFooterVision(){
  if(!document.getElementById('hb-footer-missionbridge-square')){
   const css=document.createElement('style');css.id='hb-footer-missionbridge-square';
-  css.textContent='html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge,html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge img{border-radius:0!important;box-shadow:none!important}';
+  css.textContent=`
+   html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline{align-items:center!important}
+   html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge{border-radius:0!important;box-shadow:none!important;box-sizing:border-box!important;min-height:0!important;padding:3px 6px!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+   html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge img{border-radius:0!important;box-shadow:none!important;display:block!important;width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important}
+  `;
   document.head.append(css);
  }
  const footer=document.querySelector('footer.hb-footer');
- if(!footer||footer.querySelector('#hb-footer-church-vision'))return;
+ if(!footer)return;
+ const brand=footer.querySelector('.hb-footer-brandline');
+ const church=brand?.querySelector('.hb-footer-church-logo');
+ const mission=brand?.querySelector('a.hb-footer-missionbridge');
+ if(church&&mission){
+  const align=()=>{
+   const height=church.getBoundingClientRect().height;
+   if(height>0&&mission.style.getPropertyValue('height')!==height+'px')
+    mission.style.setProperty('height',height+'px','important');
+  };
+  align();
+  if(!church.dataset.hbLogoHeightSync){
+   church.dataset.hbLogoHeightSync='1';
+   church.addEventListener('load',align);
+   if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(align);observer.observe(church);}
+  }
+ }
+ if(footer.querySelector('#hb-footer-church-vision'))return;
  const p=document.createElement('p');p.id='hb-footer-church-vision';
  for(const line of ['12 교회를 세우고, 300명의 선교사를 파송하고,','5000명을 먹이는 하나님이 일하시는 교회']){
   const span=document.createElement('span');span.textContent=line;span.style.cssText='display:block;white-space:nowrap;text-align:center';p.append(span);
