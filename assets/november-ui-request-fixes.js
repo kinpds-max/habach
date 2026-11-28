@@ -1629,6 +1629,18 @@ function hbMonthlyTitleAndControls(){
     #app .hb-monthly-title-row-unified{padding:12px 8px!important;gap:9px!important}
     #app .hb-monthly-controls-unified{gap:9px!important}
    }
+   /* Square the actual calendar header and its enclosing card, even when the 
+      outer panel does not match the legacy calendar class selector. */
+   #app .hb-monthly-rect-frame,
+   #app .hb-monthly-rect-frame *,
+   #app .hb-monthly-rect-frame *::before,
+   #app .hb-monthly-rect-frame *::after,
+   #app .hb-monthly-title-row-unified,
+   #app .hb-monthly-title-row-unified *,
+   #app .hb-monthly-title-row-unified *::before,
+   #app .hb-monthly-title-row-unified *::after{
+     border-radius:0!important;
+   }
    /* Rectangular monthly schedule, with breathing room above and below. */
    #app .hb-monthly-square-panel,
    #app .hb-monthly-square-panel *,
@@ -1665,6 +1677,14 @@ function hbMonthlyTitleAndControls(){
   if(header.querySelectorAll('button').length>=2 && /20\d{2}년\s*\d{1,2}월/.test(header.textContent||''))break;
  }
  if(!header||header===root)return;
+ // Apply rectangular corners to the closest self-contained calendar panel.
+ // Never mark an ancestor also containing the worship table or weekly bulletin.
+ for(let node=heading.parentElement,depth=0;node&&node!==root&&depth<8;node=node.parentElement,depth++){
+  const label=(node.textContent||'').replace(/\s+/g,'');
+  if(label.includes('이번주교회주보')||label.includes('시편의예배')||
+     node.querySelector('#hb-new-worship-2026,#hb-canonical-bulletin-viewer,#hb-home-naver-blog,#hb-press-preview'))break;
+  node.classList.add('hb-monthly-rect-frame');
+ }
  heading.classList.add('hb-monthly-title-unified');
  header.classList.add('hb-monthly-title-row-unified');
  // Select the calendar panel, not the header alone; avoid swallowing adjacent worship/notice sections.
