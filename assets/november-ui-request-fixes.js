@@ -1492,6 +1492,59 @@ function hbReplaceWorshipWithFreshTable(){
   fresh.style.setProperty('left',nextOffset+'px','important');
  }
 }
+/* Keep the replacement schedule; suppress only the duplicate legacy schedule. */
+function hbRemoveDuplicateOldWorship(){
+ const page=path();if(page&&page!=='home'&&page!=='index')return;
+ const app=document.getElementById('app');
+ const fresh=app?.querySelector('#hb-new-worship-2026[data-hb-built="1"]');
+ if(!fresh)return;
+ const tidy=t=>(t||'').replace(/\s+/g,'').trim();
+ const all=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,span,div,p,th,td')].filter(el=>!el.closest('#hb-new-worship-2026'));
+ const isHeading=el=>/^(예배시간|예배시간안내|예배안내)$/.test(tidy(el.textContent));
+ const heading=all.find(el=>isHeading(el)&&![...el.children].some(isHeading));
+ if(!heading)return;
+ const labels=['시편의예배','다윗의예배','새벽예배','금요'];
+ const isCalendar=n=>/월간교회일정/.test(tidy(n?.textContent))||
+  !!n?.querySelector('[data-hb-calendar-schedule],#hb-missionbridge-calendar-2026');
+ let box=null;
+ for(let node=heading.parentElement,i=0;node&&node!==app&&i<12;node=node.parentElement,i++){
+  if(isCalendar(node))break;
+  const t=tidy(node.textContent);
+  if(labels.every(label=>t.includes(label))){box=node;break}
+ }
+ if(box){
+  box.classList.add('hb-legacy-worship-hidden');
+  box.style.setProperty('display','none','important');
+ }else{
+  // Older layout: heading bar and rows occupy two separate sibling wrappers.
+  const service=all.find(el=>tidy(el.textContent).startsWith('시편의예배')&&tidy(el.textContent).length<90);
+  if(!service)return;
+  let rows=null;
+  for(let node=service.parentElement,i=0;node&&node!==app&&i<12;node=node.parentElement,i++){
+   if(isCalendar(node))break;
+   const t=tidy(node.textContent);
+   if(labels.every(label=>t.includes(label))){rows=node;break}
+  }
+  if(!rows)return;
+  let titleBox=heading.parentElement;
+  for(let i=0;i<5&&titleBox&&titleBox.parentElement!==rows.parentElement;i++){
+   if(isCalendar(titleBox.parentElement))break;
+   if(titleBox.parentElement?.contains(rows))break;
+   titleBox=titleBox.parentElement;
+  }
+  if(titleBox && !titleBox.contains(rows) && !isCalendar(titleBox)){
+   titleBox.classList.add('hb-legacy-worship-hidden');
+   titleBox.style.setProperty('display','none','important');
+  }
+  rows.classList.add('hb-legacy-worship-hidden');
+  rows.style.setProperty('display','none','important');
+ }
+ if(!document.getElementById('hb-legacy-worship-hide-css')){
+  const css=document.createElement('style');css.id='hb-legacy-worship-hide-css';
+  css.textContent='#app .hb-legacy-worship-hidden{display:none!important}';
+  document.head.append(css);
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1509,7 +1562,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
