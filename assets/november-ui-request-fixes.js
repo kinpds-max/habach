@@ -430,7 +430,7 @@ function apply(){
     while(node&&node!==boardHeading&&!node.contains(boardHeading)&&limit++<20){
       const next=node.nextElementSibling;
       // Do not erase the actual shared bulletin board or its uploaded images.
-      if(!node.querySelector('.hb-board-title-row,.board-table,.board-results,#hb-community-single-bulletin-viewer')){
+      if(node.id!=='hb-community-synced-bulletin'&&!node.querySelector('.hb-board-title-row,.board-table,.board-results,#hb-community-synced-bulletin,#hb-community-single-bulletin-viewer')){
         node.style.setProperty('display','none','important');
       }
       node=next;
