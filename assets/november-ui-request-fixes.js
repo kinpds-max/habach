@@ -291,20 +291,31 @@ function hbRefreshHomeVideos(){
 }
 function hbVisionBanner(){
  const old=document.querySelector('.hb-mbmc-footer-banner');
- if(!old||document.getElementById('hb-vision-2027'))return;
- const el=document.createElement('section');el.id='hb-vision-2027';el.className='container';
- el.style.cssText='max-width:1180px;margin:24px auto 0;padding:0 16px;box-sizing:border-box';
- const action=document.createElement('div');action.style.cssText='display:flex;justify-content:flex-end;margin-bottom:10px';
- const upload=document.createElement('a');upload.href='/admin/vision-banner.html';upload.title='비전 현수막 이미지 업로드';upload.setAttribute('aria-label','비전 현수막 업로드');
- upload.style.cssText='display:inline-flex;align-items:center;gap:6px;padding:9px;border:1px solid #d4e1e9;border-radius:9px;background:#fff;color:#265477;font-size:13px;font-weight:700;text-decoration:none';
- upload.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
- action.append(upload);
+ if(!old)return;
+ // The upload icon belongs to the existing purple MBMC image, not a detached empty section.
+ old.style.position='relative';
+ let upload=document.getElementById('hb-footer-banner-upload');
+ if(!upload){
+  upload=document.createElement('a');
+  upload.id='hb-footer-banner-upload';
+  upload.href='/admin/vision-banner.html';
+  upload.title='하단 비전 현수막 관리';
+  upload.setAttribute('aria-label','하단 비전 현수막 업로드');
+  upload.style.cssText='position:absolute;top:8px;right:8px;z-index:8;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #d4e1e9;border-radius:4px;background:#fff;color:#265477;text-decoration:none';
+  upload.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
+  old.append(upload);
+ }
+ // Keep a distinct uploaded vision image above MBMC only when one actually exists.
+ if(document.getElementById('hb-vision-2027'))return;
+ const section=document.createElement('section');section.id='hb-vision-2027';
+ section.style.cssText='display:none;max-width:1180px;margin:12px auto 0;padding:0 16px;box-sizing:border-box';
  const img=document.createElement('img');
+ img.alt='2027 비전 현수막';img.loading='lazy';
+ img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:4px';
+ img.onload=()=>{section.style.display='block'};
+ img.onerror=()=>{section.remove()};
+ section.append(img);old.before(section);
  img.src='https://veghdecosrimscedkrdo.supabase.co/storage/v1/object/public/habach-bulletins/admin/site-vision-banner?v='+Date.now();
- img.alt='2027 VISION 다시, 신앙생활!';img.loading='lazy';
- img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:0';
- img.onerror=()=>{img.remove()};
- el.append(action,img);old.before(el);
 }
 function hbTopVisionBanner(){
  const hero=document.getElementById('hero')||document.querySelector('.mainhero')||document.querySelector('section.hero');
@@ -526,35 +537,36 @@ function apply(){
 /* Add Naver BAND immediately below Naver Blog in the SNS dropdown. */
 function hbAddBandToSNS(){
  const url='https://www.band.us/n/afa8b7sf94f3c';
- const nodes=[...document.querySelectorAll('a,button,[role="menuitem"]')];
- const clean=str=>(str||'').replace(/\\s+/g,'').trim();
- for(const el of nodes){
+ const blog=[...document.querySelectorAll('a[href],button,[role="menuitem"]')].find(el=>{
+  const name=(el.textContent||'').replace(/\\s+/g,'').trim();
   const href=el.getAttribute('href')||'';
-  if(!(clean(el.textContent)==='네이버블로그'||clean(el.textContent)==='NaverBlog'||(href.includes('blog.naver.com')&&!el.closest('#hb-home-naver-blog'))))continue;
-  if(el.closest('#hb-home-naver-blog'))continue;
-  const row=el.closest('li')||el;
-  const parent=row.parentElement;
-  if(!parent||parent.querySelector('[data-hb-sns-band="1"]'))continue;
-  const copy=row.cloneNode(true);
-  copy.dataset.hbSnsBand='1';
-  let link=copy.matches('a')?copy:copy.querySelector('a');
-  if(!link){
-    link=document.createElement('a');
-    copy.replaceChildren(link);
-  }
-  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
-  link.setAttribute('aria-label','하늘바람교회 네이버 밴드 열기');
-  // Clone the Naver Blog item as-is so icon, spacing and arrow match exactly.
-  // Its icon already uses the B initial; only replace the label and destination.
-  for(const node of [link,...link.querySelectorAll('*')]){
-   for(const child of node.childNodes){
-    if(child.nodeType===3&&/네이버\\s*블로그/.test(child.textContent||'')){
-     child.textContent=child.textContent.replace(/네이버\\s*블로그/g,'네이버 밴드');
-    }
-   }
-  }
-  row.insertAdjacentElement('afterend',copy);
+  return !el.closest('#hb-home-naver-blog')&&(name==='네이버블로그'||name==='NaverBlog'||href.includes('blog.naver.com'));
+ });
+ if(!blog)return;
+ const row=blog.closest('li')||blog;
+ const parent=row.parentElement;
+ if(!parent)return;
+ const existing=parent.querySelector('[data-hb-sns-band="1"]');
+ if(existing)return;
+ const copy=row.cloneNode(true);
+ copy.dataset.hbSnsBand='1';
+ let link=copy.matches('a')?copy:copy.querySelector('a');
+ if(!link){link=document.createElement('a');copy.replaceChildren(link);}
+ link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+ link.setAttribute('aria-label','하늘바람교회 네이버 밴드 열기');
+ const walker=document.createTreeWalker(link,NodeFilter.SHOW_TEXT);
+ const changes=[];
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(/네이버\\s*블로그|Naver\\s*Blog/i.test(node.textContent||''))changes.push(node);
  }
+ for(const node of changes)node.textContent=node.textContent.replace(/네이버\\s*블로그|Naver\\s*Blog/ig,'네이버 밴드');
+ if(!changes.length){
+  const label=[...link.querySelectorAll('span,div')].reverse().find(el=>!el.children.length&&(el.textContent||'').trim()==='네이버 블로그');
+  if(label)label.textContent='네이버 밴드';
+ }
+ // The cloned original icon and arrow keep precisely the same dimensions.
+ row.insertAdjacentElement('afterend',copy);
 }
 /* Unified section headers for blog, cafe gallery and church video. */
 function hbUnifyHomeSectionHeaders(){
