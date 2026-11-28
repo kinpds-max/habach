@@ -1442,13 +1442,13 @@ function hbReplaceWorshipWithFreshTable(){
  if(!document.getElementById('hb-new-worship-style-2026')){
   const style=document.createElement('style');style.id='hb-new-worship-style-2026';
   style.textContent=`
-   #app #hb-new-worship-2026{box-sizing:border-box!important;position:relative!important;display:block!important;max-width:none!important;margin:12px 0!important;padding:0!important;background:#fff!important;border:1px solid #dce6ed!important;border-radius:0!important;overflow:hidden!important}
-   #app #hb-new-worship-2026 .hb-new-worship-title{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:48px!important;background:#e9f3fa!important;color:#244967!important;font-size:clamp(22px,3vw,29px)!important;font-weight:800!important;line-height:1.35!important;padding:8px 12px!important;box-sizing:border-box!important}
-   #app #hb-new-worship-2026 .hb-new-worship-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;min-height:48px!important;border-top:1px solid #e4ebf0!important}
-   #app #hb-new-worship-2026 .hb-new-worship-cell{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-width:0!important;padding:6px 9px!important;font-size:clamp(14px,2.6vw,18px)!important;line-height:1.5!important;color:#465969!important;word-break:keep-all!important;overflow-wrap:break-word!important}
+   #app #hb-new-worship-2026{box-sizing:border-box!important;position:relative!important;display:block!important;max-width:none!important;margin:16px 0!important;padding:0!important;background:#fff!important;border:1px solid #dce6ed!important;border-radius:0!important;overflow:hidden!important}
+   #app #hb-new-worship-2026 .hb-new-worship-title{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:58px!important;background:#e9f3fa!important;color:#244967!important;font-size:clamp(22px,3vw,29px)!important;font-weight:800!important;line-height:1.35!important;padding:12px!important;box-sizing:border-box!important}
+   #app #hb-new-worship-2026 .hb-new-worship-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;min-height:56px!important;border-top:1px solid #e4ebf0!important}
+   #app #hb-new-worship-2026 .hb-new-worship-cell{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-width:0!important;padding:8px 9px!important;font-size:clamp(14px,2.6vw,18px)!important;line-height:1.5!important;color:#465969!important;word-break:keep-all!important;overflow-wrap:break-word!important}
    #app #hb-new-worship-2026 .hb-new-worship-cell+div{border-left:1px solid #e4ebf0!important}
    #app #hb-new-worship-2026,#app #hb-new-worship-2026 *{border-radius:0!important;box-shadow:none!important}
-   @media(max-width:700px){#app #hb-new-worship-2026 .hb-new-worship-row{min-height:48px!important}#app #hb-new-worship-2026 .hb-new-worship-title{min-height:48px!important}}
+   @media(max-width:700px){#app #hb-new-worship-2026 .hb-new-worship-row{min-height:54px!important}#app #hb-new-worship-2026 .hb-new-worship-title{min-height:56px!important}}
   `;
   document.head.append(style);
  }
@@ -1706,7 +1706,7 @@ function hbMatchWorshipCalendarHeadingSize(){
  const measured=blogTitle?parseFloat(getComputedStyle(blogTitle).fontSize):fallback;
  const size=Math.min(29,Math.max(18,Number.isFinite(measured)?measured:fallback))+'px';
  const norm=n=>(n?.textContent||'').replace(/\s+/g,'').trim();
- const exact=/^(이번주교회주보|이번주교회정보|예배시간|예배시간안내|예배안내|월간교회일정|교회일정|언론속하늘바람교회)$/;
+ const exact=/^(이번주교회주보|이번주교회정보|월간교회일정|교회일정|언론속하늘바람교회)$/;
  const titles=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"],#hb-new-worship-2026 .hb-new-worship-title')];
  for(const el of titles){
   if(el.closest('nav,footer,.article,.page-grid'))continue;
