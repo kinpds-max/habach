@@ -374,7 +374,7 @@ function hbNewFamilyNotice(){
   for(const line of ['새가족을 환영합니다. 새가족등록을 원하시는 성도분은','사역자분이나 새가족팀에 말씀해주시기 바랍니다.']){
    const span=document.createElement('span');span.textContent=line;span.style.cssText='display:block;white-space:nowrap;text-align:center';notice.append(span);
   }
-  notice.style.cssText='box-sizing:border-box;width:100%;max-width:none;margin:0 auto;padding:14px 8px;background:#f6f9fd;color:#314e66;text-align:center;font-size:clamp(9px,3.05vw,15px);font-weight:500;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;border-bottom:1px solid #e4ebf2';
+  notice.style.cssText='box-sizing:border-box;width:100%;max-width:none;margin:0 auto;padding:14px 8px;background:#e3eff8;color:#314e66;text-align:center;font-size:clamp(9px,3.05vw,15px);font-weight:500;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;border-bottom:1px solid #e4ebf2';
  }
  if(banner.nextElementSibling!==notice)banner.insertAdjacentElement('afterend',notice);
 }
