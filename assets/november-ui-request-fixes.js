@@ -304,6 +304,17 @@ function hbVisionBanner(){
   upload.style.cssText='position:absolute;top:8px;right:8px;z-index:8;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #d4e1e9;border-radius:4px;background:#fff;color:#265477;text-decoration:none';
   upload.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
   old.append(upload);
+  const alignUploadWithImage=()=>{
+   const picture=old.querySelector('img');
+   if(!picture||!upload.isConnected)return;
+   const parentRect=old.getBoundingClientRect();
+   const pictureRect=picture.getBoundingClientRect();
+   upload.style.top=Math.max(0,Math.round(pictureRect.top-parentRect.top+8))+'px';
+   upload.style.right=Math.max(0,Math.round(parentRect.right-pictureRect.right+8))+'px';
+  };
+  requestAnimationFrame(alignUploadWithImage);
+  old.querySelector('img')?.addEventListener('load',alignUploadWithImage,{once:true});
+  window.addEventListener('resize',alignUploadWithImage,{passive:true});
  }
  // Keep a distinct uploaded vision image above MBMC only when one actually exists.
  if(document.getElementById('hb-vision-2027'))return;
