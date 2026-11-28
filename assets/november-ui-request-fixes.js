@@ -1147,6 +1147,61 @@ function hbUnifyInformationHeadings(){
   }
  }
 }
+/* 2026-11-29: Center the three information headers with one consistent type scale. */
+function hbCenterWorshipBulletinCalendar(){
+ if(!document.getElementById('hb-center-information-headers-v2')){
+  const style=document.createElement('style');style.id='hb-center-information-headers-v2';
+  style.textContent=`
+   html.hb-square-home #app .hb-matched-information-title{
+     display:block!important;position:relative!important;box-sizing:border-box!important;
+     width:100%!important;max-width:100%!important;flex:0 0 100%!important;
+     margin:0!important;padding:0!important;text-align:center!important;
+     font-size:clamp(22px,3vw,29px)!important;line-height:1.35!important;
+     font-weight:800!important;letter-spacing:-.025em!important;color:#244967!important;
+     word-break:keep-all!important;
+   }
+   html.hb-square-home #app .hb-matched-information-header{
+     display:flex!important;position:relative!important;flex-direction:column!important;
+     align-items:center!important;justify-content:center!important;
+     box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+     margin:0!important;padding:16px 36px!important;
+     text-align:center!important;gap:8px!important;
+   }
+   html.hb-square-home #app .hb-matched-information-header > a[aria-label*="업로드"],
+   html.hb-square-home #app .hb-matched-information-header > a[title*="업로드"],
+   html.hb-square-home #app .hb-matched-information-header > button[aria-label*="업로드"]{
+     position:absolute!important;right:8px!important;top:50%!important;
+     transform:translateY(-50%)!important;
+   }
+   html.hb-square-home #app .hb-matched-information-header > .hb-matched-month-navigation{
+     display:flex!important;justify-content:center!important;align-items:center!important;
+     flex-wrap:wrap!important;gap:10px!important;width:100%!important;
+     margin:4px auto 0!important;max-width:100%!important;
+   }
+   @media(max-width:700px){
+    html.hb-square-home #app .hb-matched-information-header{padding:14px 30px!important}
+   }
+  `;
+  document.head.append(style);
+ }
+ // In some site builds these headings are div/span rather than h2.
+ const isTitle=t=>/^(이번주교회주보|이번주교회정보|예배시간|예배시간안내|월간교회일정)$/.test(t);
+ const nodes=document.querySelectorAll('#app h1,#app h2,#app h3,#app h4,#app h5,#app strong,#app [class*="title"]');
+ for(const heading of nodes){
+  const normalized=(heading.textContent||'').replace(/\\s+/g,'').trim();
+  if(!isTitle(normalized)||heading.closest('.article,.page-grid,#hb-press-preview'))continue;
+  if([...heading.children].some(ch=>isTitle((ch.textContent||'').replace(/\\s+/g,'').trim())))continue;
+  const parent=heading.parentElement;
+  if(!parent||parent.id==='app'||parent.closest('nav,footer'))continue;
+  heading.classList.add('hb-matched-information-title');
+  parent.classList.add('hb-matched-information-header');
+  if(normalized==='월간교회일정'){
+   for(const sibling of parent.children){
+    if(sibling!==heading&&sibling.querySelector('button'))sibling.classList.add('hb-matched-month-navigation');
+   }
+  }
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1164,7 +1219,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbCenterWorshipBulletinCalendar();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
