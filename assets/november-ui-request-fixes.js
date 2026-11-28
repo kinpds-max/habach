@@ -1822,56 +1822,42 @@ function hbAlignHomeBlogCafeToBulletin(){
 
 function hbAlignCalendarDetailsToGrid(){
  const route=path();if(route&&route!=='home'&&route!=='index')return;
- const app=document.getElementById('app');if(!app)return;
- const normalize=t=>(t||'').replace(/\s+/g,'').trim();
- const heading=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,[class*="title"]')]
-  .find(e=>/^(월간교회일정|교회일정)$/.test(normalize(e.textContent))&&!e.closest('nav,footer,.article,.page-grid'));
- if(!heading)return;
- let section=null;
- for(let node=heading.parentElement,depth=0;node&&node!==app&&depth<11;node=node.parentElement,depth++){
-  const t=normalize(node.textContent);
-  if(t.includes('이번주교회주보')||t.includes('예배시간안내')||node.querySelector('#hb-new-worship-2026,#hb-canonical-bulletin-viewer'))break;
-  if(node.querySelectorAll('button').length>=2 &&
-      (node.querySelector('table,[class*="calendar"],[class*="day-grid"],[role="grid"]')||node.querySelectorAll('[role="gridcell"]').length>=7)){
-   section=node;
+ const host=document.getElementById('hbSharedHomeCalendar');
+ if(!host)return;
+ /* Remove the old per-card measured offsets. They skipped short and date-range events.
+    The calendar and its event list now share a single full-width CSS layout. */
+ for(const card of host.querySelectorAll('.hb-calendar-detail-edge-aligned')){
+  for(const prop of ['width','max-width','position','left','box-sizing'])card.style.removeProperty(prop);
+  card.classList.remove('hb-calendar-detail-edge-aligned');
+ }
+ if(document.getElementById('hb-calendar-detail-rectangles'))return;
+ const css=document.createElement('style');css.id='hb-calendar-detail-rectangles';
+ css.textContent=`
+  html #app #hbSharedHomeCalendar .hc-weekdays,
+  html #app #hbSharedHomeCalendar .hb-cal-days,
+  html #app #hbSharedHomeCalendar .hb-calendar-events{
+   box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+   margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;
+   position:static!important;transform:none!important;
   }
- }
- if(!section)return;
- const bounds=section.getBoundingClientRect();
- if(bounds.width<250)return;
- // The full calendar card is the alignment target; avoid using the inner, padded event list.
- const targetLeft=bounds.left,targetWidth=Math.round(bounds.width);
- const detailDate=/^\d{1,2}[.\/]\d{1,2}$/;
- const leaves=[...section.querySelectorAll('span,strong,b,div,p,time')].filter(el=>
-  el.children.length===0 && detailDate.test((el.textContent||'').trim()));
- const done=new Set();
- for(const date of leaves){
-  let card=null;
-  for(let node=date.parentElement,depth=0;node&&node!==section&&depth<8;node=node.parentElement,depth++){
-   const rect=node.getBoundingClientRect();
-   const txt=normalize(node.textContent);
-   if(rect.width>bounds.width*.65 && rect.width<=bounds.width+5 &&
-      rect.height>=55&&rect.height<=260 &&
-      txt.length>8 && txt.length<420){
-    card=node;break;
-   }
+  html #app #hbSharedHomeCalendar .hb-calendar-events{
+   display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+   gap:8px!important;padding-top:12px!important;padding-bottom:12px!important;
+   justify-items:stretch!important;
   }
-  if(!card||done.has(card))continue;
-  done.add(card);
-  card.classList.add('hb-calendar-detail-edge-aligned');
-  card.style.setProperty('box-sizing','border-box','important');
-  card.style.setProperty('width',targetWidth+'px','important');
-  card.style.setProperty('max-width','none','important');
-  card.style.setProperty('position','relative','important');
-  card.style.setProperty('left','0px','important');
-  const after=card.getBoundingClientRect();
-  card.style.setProperty('left',Math.round(targetLeft-after.left)+'px','important');
- }
- if(!document.getElementById('hb-calendar-detail-rectangles')){
-  const css=document.createElement('style');css.id='hb-calendar-detail-rectangles';
-  css.textContent='#app .hb-calendar-detail-edge-aligned{border-radius:0!important}';
-  document.head.append(css);
- }
+  html #app #hbSharedHomeCalendar .hb-calendar-events>a.hb-calendar-event{
+   box-sizing:border-box!important;display:flex!important;align-items:center!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   margin:0!important;position:static!important;left:auto!important;right:auto!important;transform:none!important;
+   border-radius:0!important;padding:12px!important;gap:12px!important;justify-self:stretch!important;
+  }
+  html #app #hbSharedHomeCalendar .hb-calendar-event>b{
+   flex:0 0 55px!important;min-width:55px!important;overflow-wrap:anywhere;
+  }
+  html #app #hbSharedHomeCalendar .hb-calendar-event>span{flex:1 1 0!important;min-width:0!important}
+  html #app #hbSharedHomeCalendar .hb-calendar-event small:empty{display:none!important}
+ `;
+ document.head.append(css);
 }
 /* Keep the actual blog, cafe and video header groups equally compact. */
 function hbTightenBlogCafeGaps(){
