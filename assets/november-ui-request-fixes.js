@@ -252,7 +252,7 @@ function hbHomeCafePreview(){
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:600px;margin:0 auto;padding:30px 24px;min-height:180px;background:#f7fbfd;border:1px solid #dce7ee;border-radius:14px;text-decoration:none;color:#245477';
  // A responsive preview matching the supplied cafe join screen, without blocked iframe content.
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:none;width:100%;margin:0 auto;padding:34px 22px 24px;min-height:370px;background:#fff;border:1px solid #e8ecef;border-radius:0;text-decoration:none;color:#171717';
- const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;font-size:.7em;font-weight:700;color:#555;margin-bottom:12px">하늘바람교회 멤버와 함께하세요</span><span style="display:block;color:#009ee7;font-size:1em;font-weight:900;white-space:normal;word-break:keep-all">김포하늘바람교회</span><span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
+ const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;color:#009ee7;font-size:1em;font-weight:900;white-space:normal;word-break:keep-all">김포하늘바람교회</span><span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
 
  const cta=document.createElement('span');cta.textContent='10초 만에 가입하기';cta.style.cssText='box-sizing:border-box;display:block;width:100%;padding:15px 12px;border-radius:12px;background:#00b35a;color:#fff;font-weight:800;font-size:19px';
  preview.append(count,cta);
@@ -1603,8 +1603,8 @@ function hbMonthlyTitleAndControls(){
      text-align:center!important;word-break:keep-all!important;
    }
    #app .hb-monthly-title-row-unified .hb-monthly-controls-unified{
-     display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
-     justify-content:center!important;gap:12px!important;
+     display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;align-items:center!important;
+     justify-content:space-between!important;gap:8px!important;
      width:100%!important;max-width:100%!important;
      margin:0 auto!important;padding:0!important;
      position:static!important;transform:none!important;
@@ -1616,13 +1616,14 @@ function hbMonthlyTitleAndControls(){
      padding:0!important;
    }
    /* Keep previous month, live month label, next month on one centered line. */
-   #app .hb-monthly-controls-unified>button:first-of-type{order:0!important}
-   #app .hb-monthly-controls-unified>button:last-of-type{order:2!important}
+   #app .hb-monthly-controls-unified>button:first-of-type{order:0!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+   #app .hb-monthly-controls-unified>button:last-of-type{order:2!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;margin:0!important}
+   #app .hb-monthly-controls-unified>strong,
    #app .hb-monthly-controls-unified>span,
    #app .hb-monthly-controls-unified>[class*="month"],
    #app .hb-monthly-controls-unified>[class*="date"]{
-     order:1!important;text-align:center!important;
-     font-weight:750!important;min-width:94px!important;
+     order:1!important;grid-column:2!important;grid-row:1!important;justify-self:stretch!important;text-align:center!important;
+     font-weight:750!important;min-width:0!important;margin:0!important;
    }
    @media(max-width:700px){
     #app .hb-monthly-title-row-unified{padding:12px 8px!important;gap:9px!important}
