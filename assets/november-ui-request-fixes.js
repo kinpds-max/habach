@@ -1068,6 +1068,12 @@ function hbSquareWorshipAndCalendar(){
    html.hb-square-home #app .hb-worship-calendar-square :is(
      [class*="event"],[class*="schedule"],[class*="calendar"],[class*="worship"]
    ){border-radius:0!important}
+   html.hb-square-home #app .hb-worship-calendar-square,
+   html.hb-square-home #app .hb-worship-calendar-square *,
+   html.hb-square-home #app .hb-worship-calendar-square *::before,
+   html.hb-square-home #app .hb-worship-calendar-square *::after{
+     border-radius:0!important;
+   }
   `;
   document.head.append(sheet);
  }
@@ -1075,8 +1081,19 @@ function hbSquareWorshipAndCalendar(){
   const title=(heading.textContent||'').replace(/\\s+/g,'').trim();
   if(title!=='예배시간'&&title!=='월간교회일정')continue;
   if(heading.closest('.page-grid,.article'))continue;
-  const panel=heading.closest('.hb-edge-aligned-home')||heading.closest('section')||heading.parentElement?.parentElement;
-  if(panel&&panel.id!=='app'&&panel.id!=='hero')panel.classList.add('hb-worship-calendar-square');
+  let panel=heading.closest('.hb-edge-aligned-home')||heading.closest('section');
+  if(!panel||panel.id==='app'){
+   // Sections rendered as div cards: include the whole card, not only its header.
+   let node=heading.parentElement;
+   for(let depth=0;node&&depth<5;depth++,node=node.parentElement){
+    if(node.id==='app'||node.id==='hero')break;
+    if(node.matches('[class*="calendar"],[class*="schedule"],[class*="worship"],[class*="card"],[class*="panel"],[class*="box"]')){
+      panel=node;break;
+    }
+   }
+   if(!panel||panel.id==='app')panel=heading.parentElement?.parentElement;
+  }
+  if(panel&&panel.id!=='app'&&panel.id!=='hero'&&!panel.querySelector('#hb-home-naver-blog'))panel.classList.add('hb-worship-calendar-square');
  }
 }
 /* Make weekly bulletin, worship information and the following section titles consistent. */
