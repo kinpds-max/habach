@@ -1545,6 +1545,43 @@ function hbRemoveDuplicateOldWorship(){
   document.head.append(css);
  }
 }
+function hbUsePressHeadingTypography(){
+ const route=path();
+ if(route&&route!=='home'&&route!=='index')return;
+ if(!document.getElementById('hb-press-matched-home-headings-v1')){
+  const style=document.createElement('style');
+  style.id='hb-press-matched-home-headings-v1';
+  style.textContent=`
+   html.hb-square-home #app #hb-press-preview .hb-press-head h2,
+   html.hb-square-home #app .hb-press-matched-heading,
+   html.hb-square-home #app #hb-new-worship-2026 .hb-new-worship-title{
+     font-family:inherit!important;
+     font-size:clamp(22px,3vw,29px)!important;
+     font-weight:800!important;
+     line-height:1.35!important;
+     letter-spacing:-.025em!important;
+     color:#244967!important;
+     word-break:keep-all!important;
+     text-align:center!important;
+     text-transform:none!important;
+   }
+   html.hb-square-home #app .hb-press-matched-heading{
+     margin:0!important;
+     width:100%!important;
+     min-width:0!important;
+   }`;
+  document.head.append(style);
+ }
+ const match=/^(?:이번주교회주보|이번주교회정보|예배시간|예배시간안내|예배안내|월간교회일정|교회일정)$/;
+ const headings=document.querySelectorAll('#app h1,#app h2,#app h3,#app h4,#app h5,#app [class*="title"],#app strong');
+ for(const heading of headings){
+  if(heading.closest('#hb-press-preview,.page-grid,.article,nav,footer'))continue;
+  const normalized=(heading.textContent||'').replace(/\s+/g,'').trim();
+  if(!match.test(normalized))continue;
+  if([...heading.children].some(child=>match.test((child.textContent||'').replace(/\s+/g,'').trim())))continue;
+  heading.classList.add('hb-press-matched-heading');
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1562,7 +1599,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
