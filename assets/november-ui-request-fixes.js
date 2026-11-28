@@ -252,15 +252,14 @@ function hbHomeCafePreview(){
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:600px;margin:0 auto;padding:30px 24px;min-height:180px;background:#f7fbfd;border:1px solid #dce7ee;border-radius:14px;text-decoration:none;color:#245477';
  // A responsive preview matching the supplied cafe join screen, without blocked iframe content.
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:none;width:100%;margin:0 auto;padding:34px 22px 24px;min-height:370px;background:#fff;border:1px solid #e8ecef;border-radius:0;text-decoration:none;color:#171717';
- const hint=document.createElement('span');hint.textContent='카페에 가입하면 바로 글을 볼 수 있어요!';hint.style.cssText='font-size:15px;color:#989898;margin:0 0 20px';
  const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;font-size:.7em;font-weight:700;color:#555;margin-bottom:12px">하늘바람교회 멤버와 함께하세요</span><span style="display:block;color:#009ee7;font-size:1em;font-weight:900;white-space:normal;word-break:keep-all">김포하늘바람교회</span><span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
 
  const cta=document.createElement('span');cta.textContent='10초 만에 가입하기';cta.style.cssText='box-sizing:border-box;display:block;width:100%;padding:15px 12px;border-radius:12px;background:#00b35a;color:#fff;font-weight:800;font-size:19px';
- preview.append(hint,count,cta);
+ preview.append(count,cta);
  // Expand the cafe join preview on desktop, retaining the compact mobile layout.
  if(!document.getElementById('hb-cafe-desktop-wide')){
   const wide=document.createElement('style');wide.id='hb-cafe-desktop-wide';
-  wide.textContent='@media(min-width:900px){#app #hb-home-cafe-preview>a>span:first-child,#app #hb-home-cafe-preview>a>strong{display:none!important}#app #hb-home-cafe-preview{max-width:1160px!important;width:100%!important}#app #hb-home-cafe-preview>a{max-width:100%!important;width:100%!important;min-height:0!important;height:auto!important;padding:16px 32px!important;gap:12px!important}#app #hb-home-cafe-preview>a strong{font-size:clamp(27px,3vw,36px)!important;line-height:1.35!important}#app #hb-home-cafe-preview>a span:last-child{font-size:22px!important;padding:20px 16px!important}#app #hb-home-cafe-preview>a span:nth-last-child(2){max-width:800px!important;font-size:18px!important}}@media(min-width:701px) and (max-width:899px){#app #hb-home-cafe-preview>a{max-width:100%!important;width:100%!important}}';
+  wide.textContent='@media(min-width:900px){#app #hb-home-cafe-preview{max-width:1160px!important;width:100%!important}#app #hb-home-cafe-preview>a{max-width:100%!important;width:100%!important;min-height:0!important;height:auto!important;padding:16px 32px!important;gap:12px!important}#app #hb-home-cafe-preview>a strong{font-size:clamp(27px,3vw,36px)!important;line-height:1.35!important}#app #hb-home-cafe-preview>a span:last-child{font-size:22px!important;padding:20px 16px!important}#app #hb-home-cafe-preview>a span:nth-last-child(2){max-width:800px!important;font-size:18px!important}}@media(min-width:701px) and (max-width:899px){#app #hb-home-cafe-preview>a{max-width:100%!important;width:100%!important}}';
   document.head.append(wide);
  }
 
@@ -1884,7 +1883,7 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{
-     box-sizing:border-box!important;padding:0!important;margin:0 0 12px!important;gap:0!important;
+     box-sizing:border-box!important;padding:0!important;margin:0 0 16px!important;gap:0!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading h2,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading h2,
@@ -1897,17 +1896,16 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading p,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading p,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header p{
-     margin:7px 0 0!important;padding:0!important;line-height:1.5!important;
+     margin:6px 0 0!important;padding:0!important;line-height:1.55!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
    html.hb-square-home #app #hb-home-cafe-preview>a,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-grid{margin-top:0!important;padding-top:0!important}
    /* Keep the cafe card's internal content padding; only reduce its external gap. */
    html.hb-square-home #app #hb-home-cafe-preview>a{padding-top:20px!important;padding-bottom:20px!important;min-height:0!important;height:auto!important;gap:14px!important}
-   html.hb-square-home #app #hb-home-cafe-preview>a>span:first-child{margin-bottom:5px!important}
-   html.hb-square-home #app #hb-home-naver-blog{padding-top:8px!important;padding-bottom:4px!important;margin-bottom:6px!important}
-   html.hb-square-home #app #hb-home-cafe-preview{padding-top:8px!important;margin-top:8px!important;padding-bottom:8px!important;margin-bottom:12px!important}
-   html.hb-square-home #app .home-video-six.hb-home-video-aligned{padding-top:0!important;margin-top:8px!important}
+   html.hb-square-home #app #hb-home-naver-blog{padding-top:12px!important;padding-bottom:0!important;margin-bottom:24px!important}
+   html.hb-square-home #app #hb-home-cafe-preview{padding-top:0!important;margin-top:0!important;padding-bottom:0!important;margin-bottom:24px!important}
+   html.hb-square-home #app .home-video-six.hb-home-video-aligned{padding-top:0!important;margin-top:0!important}
    html.hb-square-home #app #hb-new-worship-2026 .hb-new-worship-cell{font-size:clamp(12px,2.2vw,15px)!important;line-height:1.5!important}
    html.hb-square-home #app .hb-monthly-controls-unified>span,html.hb-square-home #app .hb-monthly-controls-unified>[class*="month"],html.hb-square-home #app .hb-monthly-controls-unified>[class*="date"]{font-size:14px!important}
    /* Match the existing weekly bulletin panel background (#f6f9fd). */
@@ -1919,8 +1917,8 @@ function hbTightenBlogCafeGaps(){
    @media(max-width:700px){
      html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
      html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
-     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:10px!important}
-     html.hb-square-home #app #hb-home-cafe-preview{padding-top:6px!important;margin-top:6px!important}
+     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:14px!important}
+     html.hb-square-home #app #hb-home-cafe-preview{padding-top:0!important;margin-top:0!important}
    }
  `;
  document.head.append(css);
