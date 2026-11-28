@@ -1883,7 +1883,7 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{
-     box-sizing:border-box!important;padding:0!important;margin:0 0 16px!important;gap:0!important;
+     box-sizing:border-box!important;padding:0!important;margin:0 0 20px!important;gap:0!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading h2,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading h2,
@@ -1896,15 +1896,16 @@ function hbTightenBlogCafeGaps(){
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading p,
    html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading p,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header p{
-     margin:6px 0 0!important;padding:0!important;line-height:1.55!important;
+     margin:9px 0 0!important;padding:0!important;line-height:1.55!important;
    }
    html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
    html.hb-square-home #app #hb-home-cafe-preview>a,
    html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-grid{margin-top:0!important;padding-top:0!important}
    /* Keep the cafe card's internal content padding; only reduce its external gap. */
-   html.hb-square-home #app #hb-home-cafe-preview>a{padding-top:20px!important;padding-bottom:20px!important;min-height:0!important;height:auto!important;gap:14px!important}
-   html.hb-square-home #app #hb-home-naver-blog{padding-top:12px!important;padding-bottom:0!important;margin-bottom:24px!important}
-   html.hb-square-home #app #hb-home-cafe-preview{padding-top:0!important;margin-top:0!important;padding-bottom:0!important;margin-bottom:24px!important}
+   html.hb-square-home #app #hb-home-cafe-preview>a{padding-top:22px!important;padding-bottom:22px!important;min-height:0!important;height:auto!important;gap:18px!important}
+   html.hb-square-home #app #hb-home-cafe-preview>a>span:last-child{padding:9px 12px!important;line-height:1.4!important;font-size:16px!important;min-height:40px!important;height:auto!important;max-height:none!important;border-radius:0!important}
+   html.hb-square-home #app #hb-home-naver-blog{padding-top:18px!important;padding-bottom:0!important;margin-bottom:36px!important}
+   html.hb-square-home #app #hb-home-cafe-preview{padding-top:0!important;margin-top:0!important;padding-bottom:0!important;margin-bottom:36px!important}
    html.hb-square-home #app .home-video-six.hb-home-video-aligned{padding-top:0!important;margin-top:0!important}
    html.hb-square-home #app #hb-new-worship-2026 .hb-new-worship-cell{font-size:clamp(12px,2.2vw,15px)!important;line-height:1.5!important}
    html.hb-square-home #app .hb-monthly-controls-unified>span,html.hb-square-home #app .hb-monthly-controls-unified>[class*="month"],html.hb-square-home #app .hb-monthly-controls-unified>[class*="date"]{font-size:14px!important}
@@ -1917,7 +1918,7 @@ function hbTightenBlogCafeGaps(){
    @media(max-width:700px){
      html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
      html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
-     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:14px!important}
+     html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header{margin-bottom:18px!important}
      html.hb-square-home #app #hb-home-cafe-preview{padding-top:0!important;margin-top:0!important}
    }
  `;
