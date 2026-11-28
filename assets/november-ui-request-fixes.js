@@ -1616,6 +1616,15 @@ function hbMonthlyTitleAndControls(){
      width:34px!important;height:34px!important;min-width:34px!important;
      padding:0!important;
    }
+   /* Keep previous month, live month label, next month on one centered line. */
+   #app .hb-monthly-controls-unified>button:first-of-type{order:0!important}
+   #app .hb-monthly-controls-unified>button:last-of-type{order:2!important}
+   #app .hb-monthly-controls-unified>span,
+   #app .hb-monthly-controls-unified>[class*="month"],
+   #app .hb-monthly-controls-unified>[class*="date"]{
+     order:1!important;text-align:center!important;
+     font-weight:750!important;min-width:94px!important;
+   }
    @media(max-width:700px){
     #app .hb-monthly-title-row-unified{padding:12px 8px!important;gap:9px!important}
     #app .hb-monthly-controls-unified{gap:9px!important}
