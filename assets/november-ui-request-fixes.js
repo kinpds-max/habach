@@ -2215,6 +2215,11 @@ function hbForceSquareCalendarCorners(){
 }
 /* Place the church vision at the bottom of the site, outside the cafe card. */
 function hbFooterVision(){
+ if(!document.getElementById('hb-footer-missionbridge-square')){
+  const css=document.createElement('style');css.id='hb-footer-missionbridge-square';
+  css.textContent='html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge,html body footer.hb-footer.hb-footer-accounts-only .hb-footer-brandline a.hb-footer-missionbridge img{border-radius:0!important;box-shadow:none!important}';
+  document.head.append(css);
+ }
  const footer=document.querySelector('footer.hb-footer');
  if(!footer||footer.querySelector('#hb-footer-church-vision'))return;
  const p=document.createElement('p');p.id='hb-footer-church-vision';
