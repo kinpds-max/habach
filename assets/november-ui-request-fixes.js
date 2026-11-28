@@ -1620,6 +1620,30 @@ function hbMonthlyTitleAndControls(){
     #app .hb-monthly-title-row-unified{padding:12px 8px!important;gap:9px!important}
     #app .hb-monthly-controls-unified{gap:9px!important}
    }
+   /* Rectangular monthly schedule, with breathing room above and below. */
+   #app .hb-monthly-square-panel,
+   #app .hb-monthly-square-panel *,
+   #app .hb-monthly-square-panel *::before,
+   #app .hb-monthly-square-panel *::after{
+     border-radius:0!important;
+   }
+   #app .hb-monthly-square-panel{
+     box-sizing:border-box!important;
+     margin-top:22px!important;margin-bottom:26px!important;
+     overflow:hidden!important;
+   }
+   #app .hb-monthly-square-panel .hb-monthly-title-row-unified{
+     padding:20px 12px 18px!important;gap:14px!important;
+   }
+   #app .hb-monthly-square-panel .hb-monthly-controls-unified{
+     margin-top:2px!important;margin-bottom:3px!important;
+   }
+   @media(max-width:700px){
+     #app .hb-monthly-square-panel{margin-top:18px!important;margin-bottom:22px!important}
+     #app .hb-monthly-square-panel .hb-monthly-title-row-unified{
+       padding:17px 8px 16px!important;gap:12px!important;
+     }
+   }
   `;
   document.head.append(style);
  }
@@ -1634,6 +1658,18 @@ function hbMonthlyTitleAndControls(){
  if(!header||header===root)return;
  heading.classList.add('hb-monthly-title-unified');
  header.classList.add('hb-monthly-title-row-unified');
+ // Select the calendar panel, not the header alone; avoid swallowing adjacent worship/notice sections.
+ let panel=header.parentElement;
+ for(let depth=0;panel&&panel!==root&&depth<5;panel=panel.parentElement,depth++){
+  const content=(panel.textContent||'').replace(/\s+/g,'');
+  if(content.includes('예배시간안내')||content.includes('이번주교회주보'))break;
+  if(panel.querySelectorAll('button').length>=2 &&
+     (panel.querySelector('table,[class*="calendar"],[class*="day-grid"],[class*="event"]')||
+      panel.querySelectorAll('[role="gridcell"]').length>=7)){
+   panel.classList.add('hb-monthly-square-panel');
+   break;
+  }
+ }
  // Use existing monthly controls, keeping their click handlers and displayed date.
  const children=[...header.children].filter(n=>n!==heading);
  let nav=children.find(n=>n.querySelectorAll('button').length>=2 && /20\d{2}년/.test(n.textContent||''));
