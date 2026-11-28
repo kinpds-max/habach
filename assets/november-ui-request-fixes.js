@@ -1261,68 +1261,58 @@ function hbMatchWorshipToBulletinWidth(){
 /* Correct the whole worship table panel, not its nested title strip. */
 function hbExpandActualWorshipPanel(){
  if(!(!path()||path()==='home'||path()==='index'))return;
- if(!document.getElementById('hb-actual-worship-expand-style')){
-  const style=document.createElement('style');style.id='hb-actual-worship-expand-style';
-  style.textContent=`
-   html.hb-square-home #app .hb-worship-outer-expanded{
-     box-sizing:border-box!important;min-width:0!important;
-     max-width:none!important;border-radius:0!important;
-     overflow:visible!important;
-   }
-   html.hb-square-home #app .hb-worship-outer-expanded *{
-     border-radius:0!important;
-   }
-   html.hb-square-home #app .hb-worship-outer-expanded > table,
-   html.hb-square-home #app .hb-worship-outer-expanded > div{
-     max-width:100%!important;
-   }
-  `;
-  document.head.append(style);
- }
  const app=document.getElementById('app');if(!app)return;
- const bulletin=document.getElementById('hb-canonical-bulletin-viewer');
- const reference=bulletin?.closest('section,article,[class*="bulletin"]')||document.getElementById('hb-bulletin-heading-row')?.parentElement;
- if(!reference)return;
- const referenceRect=reference.getBoundingClientRect();
- if(referenceRect.width<220)return;
- // Some versions render the worship headline as a div/span rather than h2.
- const headings=[...app.querySelectorAll('h2,h3,h4,h5,strong,[class*="title"]')];
- const heading=headings.find(el=>{
-  if(el.closest('.page-grid,.article,#hb-canonical-bulletin-viewer'))return false;
-  return /^(예배시간|예배시간안내|예배안내)$/.test((el.textContent||'').replace(/\s+/g,'').trim());
- });
+ if(!document.getElementById('hb-worship-exact-width-v3')){
+  const css=document.createElement('style');css.id='hb-worship-exact-width-v3';
+  css.textContent=`
+   html.hb-square-home #app .hb-worship-full-panel{box-sizing:border-box!important;max-width:none!important;min-width:0!important;border-radius:0!important}
+   html.hb-square-home #app .hb-worship-full-panel *,
+   html.hb-square-home #app .hb-calendar-all-square,
+   html.hb-square-home #app .hb-calendar-all-square *,
+   html.hb-square-home #app .hb-calendar-all-square *::before,
+   html.hb-square-home #app .hb-calendar-all-square *::after{border-radius:0!important}
+  `;
+  document.head.append(css);
+ }
+ const nodes=[...app.querySelectorAll('h1,h2,h3,h4,h5,strong,div,span')];
+ const heading=nodes.find(n=>n.children.length<4 && /^(예배시간|예배안내|예배시간안내)$/.test((n.textContent||'').replace(/\s+/g,''))&&!n.closest('.page-grid,.article,nav,footer'));
  if(!heading)return;
- // Look for the actual ancestor that contains the table's first and last service.
- // This avoids the previous bug where only the blue title/header was resized.
- const candidates=[];
- let current=heading.parentElement;
- for(let i=0;current&&current!==app&&i<9;i++,current=current.parentElement){
-  const txt=(current.textContent||'').replace(/\s+/g,'');
-  if(!txt.includes('시편의예배')||!txt.includes('금요'))continue;
-  if(txt.includes('월간교회일정')||txt.includes('이번주교회주보'))break;
-  const rect=current.getBoundingClientRect();
-  if(rect.width>130&&rect.height>230&&rect.width<=referenceRect.width+4)
-   candidates.push(current);
+ let panel=null;
+ for(let node=heading.parentElement,depth=0;node&&node!==app&&depth<12;node=node.parentElement,depth++){
+  const text=(node.textContent||'').replace(/\s+/g,'');
+  if(!text.includes('시편의예배')||!text.includes('금요'))continue;
+  if(text.includes('월간교회일정')||text.includes('이번주교회주보'))break;
+  const box=node.getBoundingClientRect();
+  if(box.height>350&&box.width>150){panel=node;break}
  }
- const panel=candidates[0];
  if(!panel)return;
- panel.classList.add('hb-worship-outer-expanded');
- const before=panel.getBoundingClientRect();
- const targetWidth=Math.round(referenceRect.width);
- if(Math.abs(before.width-targetWidth)>1){
-  panel.style.setProperty('width',targetWidth+'px','important');
-  panel.style.setProperty('min-width',targetWidth+'px','important');
-  panel.style.setProperty('max-width',targetWidth+'px','important');
+ panel.classList.add('hb-worship-full-panel');
+ const viewer=app.querySelector('#hb-canonical-bulletin-viewer');
+ const headingRow=app.querySelector('#hb-bulletin-heading-row');
+ let ref=headingRow?.parentElement||viewer?.parentElement;
+ if(!ref)return;
+ const rect=ref.getBoundingClientRect();
+ if(rect.width<230)return;
+ const width=Math.round(rect.width);
+ panel.style.setProperty('width',width+'px','important');
+ panel.style.setProperty('max-width',width+'px','important');
+ panel.style.setProperty('min-width','0','important');
+ panel.style.setProperty('box-sizing','border-box','important');
+ panel.style.setProperty('position','relative','important');
+ const actual=panel.getBoundingClientRect();
+ const current=parseFloat(panel.dataset.hbWorshipShift||'0')||0;
+ const desired=Math.round(current+rect.left-actual.left);
+ if(Math.abs(desired-current)>1){
+  panel.dataset.hbWorshipShift=String(desired);
+  panel.style.setProperty('transform','translateX('+desired+'px)','important');
  }
- // Shift by the precise difference in outer left edges, not by header padding.
- const after=panel.getBoundingClientRect();
- const delta=referenceRect.left-after.left;
- if(Math.abs(delta)>1){
-  const prior=parseFloat(panel.style.getPropertyValue('left'))||0;
-  const newLeft=Math.round(prior+delta);
-  if(Math.abs(newLeft)<250){
-   panel.style.setProperty('position','relative','important');
-   panel.style.setProperty('left',newLeft+'px','important');
+ const calTitle=nodes.find(n=>n.children.length<4&&(n.textContent||'').replace(/\s+/g,'')==='월간교회일정'&&!n.closest('.page-grid,.article'));
+ if(calTitle){
+  let c=calTitle.parentElement;
+  for(let i=0;c&&c!==app&&i<9;i++,c=c.parentElement){
+   const txt=(c.textContent||'').replace(/\s+/g,'');
+   if(txt.includes('2026년')&&(/\d{2}\.\d{2}/.test(txt)||txt.includes('11.'))){c.classList.add('hb-calendar-all-square');break}
+   if(txt.includes('이번주교회주보')||txt.includes('하늘바람교회영상'))break;
   }
  }
 }
