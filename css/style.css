@@ -1396,3 +1396,17 @@ section { padding: 100px 0; }
    AOS overrides
    ============================================= */
 [data-aos] { will-change: transform, opacity; }
+
+/* 2026-11-29: Keep the two footer partner logo plates rectangular. */
+footer .footer-brand img,
+footer .footer-brand a:has(img),
+footer .footer-logo,
+footer .footer-logo img,
+footer .footer-logos img,
+footer .footer-logos a,
+footer img[alt*="하늘바람"],
+footer img[alt*="미션브릿지"],
+footer a:has(> img[alt*="하늘바람"]),
+footer a:has(> img[alt*="미션브릿지"]) {
+  border-radius: 0 !important;
+}
