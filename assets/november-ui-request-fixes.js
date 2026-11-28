@@ -370,8 +370,8 @@ function hbVideoBoardButton(){
  const row=document.createElement('div');row.id='hb-video-board-actions';
  row.style.cssText='position:absolute;right:0;margin:0;display:flex;align-items:center;justify-content:flex-end;z-index:1';
  const upload=document.createElement('a');upload.href='/admin.html#bulkVideo';upload.title='영상 등록';upload.setAttribute('aria-label','영상 등록');
- upload.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid #cee0ec;border-radius:8px;padding:9px;color:#215476;background:white;text-decoration:none';
- upload.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
+ upload.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;min-height:20px;border:1px solid #cee0ec;border-radius:3px;padding:0;color:#215476;background:white;text-decoration:none';
+ upload.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
  row.append(upload);
  header.style.position='relative';header.append(row);
  const alignToSubtitle=()=>{
@@ -677,6 +677,23 @@ function hbEditorialHomeStyling(){
   #app #hb-hero-banner-upload svg,
   #app #hb-video-board-actions svg{
     width:14px!important;height:14px!important;flex:none!important;
+  }
+  /* Smaller video and weekly bulletin upload controls. */
+  #app a[href="/admin/bulletin.html"],
+  #app a[href="/admin.html#bulkVideo"],
+  #app #hb-video-board-actions a,
+  #app .hb-board-title-row>a{
+    box-sizing:border-box!important;width:20px!important;height:20px!important;
+    min-width:20px!important;min-height:20px!important;
+    max-width:20px!important;max-height:20px!important;
+    flex:0 0 20px!important;padding:0!important;margin:0!important;
+    border-radius:3px!important;display:inline-flex!important;
+    align-items:center!important;justify-content:center!important;
+  }
+  #app a[href="/admin/bulletin.html"] svg,
+  #app a[href="/admin.html#bulkVideo"] svg,
+  #app #hb-video-board-actions svg{
+    width:11px!important;height:11px!important;
   }
   /* Straight, simple editorial rectangles; maintain content dimensions and colors. */
   #app #hb-home-naver-blog .hb-blog-cards > a,
