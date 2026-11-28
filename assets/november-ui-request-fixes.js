@@ -2105,6 +2105,58 @@ function hbMatchUnderlineToPreviousCalendar(){
  if(app.style.getPropertyValue('--hb-monthly-reference-underline')!==length)
   app.style.setProperty('--hb-monthly-reference-underline',length);
 }
+/* A single vertical rhythm for every major homepage section.
+   Use padding rather than adjoining margins, which collapse differently in grid and block layouts. */
+function hbUnifiedHomeSectionRhythm(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ if(document.getElementById('hb-home-section-rhythm-20261129'))return;
+ const css=document.createElement('style');css.id='hb-home-section-rhythm-20261129';
+ css.textContent=`
+  html.hb-square-home #app{
+   --hb-section-gap:56px;
+   --hb-heading-content-gap:20px;
+  }
+  html.hb-square-home #app>.home-content.container{
+   padding-top:0!important;
+  }
+  html.hb-square-home #app #hb-home-naver-blog,
+  html.hb-square-home #app #hb-home-cafe-preview,
+  html.hb-square-home #app .home-video-six.hb-home-video-aligned,
+  html.hb-square-home #app .hb-book-section.hb-calendar-style-bulletin,
+  html.hb-square-home #app .home-bottom>.hb-calendar-style-worship,
+  html.hb-square-home #app #hb-new-worship-2026.hb-calendar-style-worship,
+  html.hb-square-home #app #hbSharedHomeCalendar.hb-shared-calendar,
+  html.hb-square-home #app #hbSharedHomeCalendar.hb-monthly-square-panel,
+  html.hb-square-home #app #hb-press-preview{
+   margin-top:0!important;margin-bottom:0!important;
+   padding-top:var(--hb-section-gap)!important;padding-bottom:0!important;
+   box-sizing:border-box!important;
+  }
+  html.hb-square-home #app .home-video-six.hb-home-video-aligned{
+   border-bottom:0!important;
+  }
+  html.hb-square-home #app .home-bottom{
+   margin-top:0!important;margin-bottom:0!important;
+   padding-top:0!important;padding-bottom:0!important;row-gap:0!important;
+   align-items:start!important;
+  }
+  html.hb-square-home #app #hb-home-naver-blog .hb-blog-heading,
+  html.hb-square-home #app #hb-home-cafe-preview .hb-cafe-heading,
+  html.hb-square-home #app .home-video-six.hb-home-video-aligned .home-video-six-header,
+  html.hb-square-home #app .hb-book-section #hb-bulletin-heading-row.hb-calendar-style-info-header,
+  html.hb-square-home #app .home-bottom .list-title.hb-calendar-style-info-title,
+  html.hb-square-home #app #hb-new-worship-2026>.hb-calendar-style-info-title{
+   margin-bottom:var(--hb-heading-content-gap)!important;
+  }
+  html.hb-square-home #app #hbSharedHomeCalendar .hc-heading{
+   gap:var(--hb-heading-content-gap)!important;
+  }
+  @media(max-width:700px){
+   html.hb-square-home #app{--hb-section-gap:44px;--hb-heading-content-gap:18px}
+  }
+ `;
+ document.head.append(css);
+}
 function hbForceSquareCalendarCorners(){
  const route=path();if(route&&route!=='home'&&route!=='index')return;
  const app=document.getElementById('app');if(!app)return;
@@ -2169,7 +2221,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbFooterVision();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
