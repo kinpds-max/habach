@@ -647,8 +647,8 @@ function hbMinimalSketchHeadings(){
  #app #hb-home-naver-blog .hb-blog-heading h2::after,
  #app #hb-home-cafe-preview .hb-cafe-heading h2::after,
  #app .hb-home-video-aligned .home-video-six-header h2::after{
-   content:"";position:absolute;left:27%;bottom:1px;width:46%;height:2px;
-   background:#90aab8;opacity:.43;transform:rotate(-1.1deg);
+   content:"";position:absolute;left:50%;bottom:0;width:64px;height:2px;
+   background:#90aab8;opacity:.43;transform:translateX(-50%) rotate(-1.1deg);
    border-radius:40% 60% 55% 45%;pointer-events:none;
  }
  #app #hb-vision-top-banner{width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
@@ -1959,8 +1959,8 @@ function hbHomeVideoTitleStyle(){
    line-height:1.25!important;letter-spacing:-.025em!important;text-align:center!important;word-break:keep-all!important;
   }
   html #app .hb-home-video-style-title::after{
-   content:""!important;position:absolute!important;left:27%!important;bottom:0!important;width:46%!important;height:2px!important;
-   background:#90aab8!important;opacity:.43!important;transform:rotate(-1.1deg)!important;
+   content:""!important;position:absolute!important;left:50%!important;bottom:0!important;width:64px!important;height:2px!important;
+   background:#90aab8!important;opacity:.43!important;transform:translateX(-50%) rotate(-1.1deg)!important;
    border-radius:40% 60% 55% 45%!important;pointer-events:none!important;
   }
   html #app .hb-home-bulletin-title-panel,
@@ -2041,6 +2041,12 @@ function hbMatchInfoPanelsToCalendar(){
    background:#fff!important;background-color:#fff!important;border:0!important;box-shadow:none!important;
    padding:0!important;overflow:visible!important;border-radius:0!important;height:auto!important;min-height:0!important;max-height:none!important;
   }
+  /* Leave a deliberate section gap after the bulletin, without changing its width. */
+  html.hb-square-home #app #hb-new-worship-2026.hb-calendar-style-worship,
+  html.hb-square-home #app .home-bottom>.hb-calendar-style-worship{
+   margin-top:36px!important;
+  }
+  html.hb-square-home #app .hb-book-section.hb-calendar-style-bulletin{margin-bottom:0!important}
   html.hb-square-home #app .hb-book-section .hb-book-heading{
    background:transparent!important;border:0!important;padding:0!important;margin:0!important;
   }
@@ -2064,11 +2070,14 @@ function hbMatchInfoPanelsToCalendar(){
   html.hb-square-home #app .home-bottom .list-title.hb-calendar-style-info-title,
   html.hb-square-home #app #hb-new-worship-2026>.hb-calendar-style-info-title{margin-bottom:18px!important}
   html.hb-square-home #app .hb-calendar-style-info-title::after{
-   content:""!important;position:absolute!important;left:27%!important;bottom:0!important;width:46%!important;height:2px!important;
-   background:#90aab8!important;opacity:.43!important;transform:rotate(-1.1deg)!important;pointer-events:none!important;
+   content:""!important;position:absolute!important;left:50%!important;bottom:0!important;width:64px!important;height:2px!important;
+   background:#90aab8!important;opacity:.43!important;transform:translateX(-50%) rotate(-1.1deg)!important;pointer-events:none!important;
   }
   html.hb-square-home #app .hb-book-section #hb-canonical-bulletin-viewer{
-   background:#f6f9fd!important;border:1px solid #dce6ed!important;box-sizing:border-box!important;margin:0!important;padding:0 0 12px!important;
+   background:#f6f9fd!important;border:1px solid #dce6ed!important;box-sizing:border-box!important;margin:0!important;padding:0 0 14px!important;
+  }
+  html.hb-square-home #app .hb-book-section #hb-canonical-bulletin-viewer>p{
+   margin:10px 10px 0!important;padding:0!important;
   }
   html.hb-square-home #app .home-bottom .hb-calendar-style-worship>table.schedule{
    width:100%!important;background:#f6f9fd!important;border:1px solid #dce6ed!important;border-collapse:collapse!important;
