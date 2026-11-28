@@ -733,6 +733,54 @@ function hbEditorialHomeStyling(){
   }
  }
 }
+/* Precisely square the homepage cards and actual preview frames, not only their images. */
+function hbSquareHomeCards(){
+ const home=!path()||path()==='home';
+ document.documentElement.classList.toggle('hb-square-home',home);
+ if(document.getElementById('hb-square-home-style'))return;
+ const sheet=document.createElement('style');sheet.id='hb-square-home-style';
+ sheet.textContent=`
+ .hb-square-home #app .card,
+ .hb-square-home #app .news-bulletin,
+ .hb-square-home #app .home-video-six-grid > *,
+ .hb-square-home #app .home-video-six-grid a,
+ .hb-square-home #app .home-video-six-grid img,
+ .hb-square-home #app .home-six-item,
+ .hb-square-home #app .sermon-album-card,
+ .hb-square-home #app #hb-home-naver-blog .hb-blog-cards,
+ .hb-square-home #app #hb-home-naver-blog .hb-blog-cards > a,
+ .hb-square-home #app #hb-home-naver-blog .hb-blog-cards > a img,
+ .hb-square-home #app #hb-home-cafe-preview > a,
+ .hb-square-home #app #hb-home-cafe-preview > a img,
+ .hb-square-home #app #hb-home-latest-bulletin-restored,
+ .hb-square-home #app #hb-home-latest-bulletin-restored img,
+ .hb-square-home #app #hb-canonical-bulletin-viewer,
+ .hb-square-home #app #hb-canonical-bulletin-viewer img,
+ .hb-square-home #app .hb-home-bulletin-preview,
+ .hb-square-home #app .hb-home-bulletin-preview img,
+ .hb-square-home #app .hb-bulletin-card,
+ .hb-square-home #app .hb-bulletin-card img,
+ .hb-square-home #app .hb-mbmc-footer-banner,
+ .hb-square-home #app .hb-mbmc-footer-banner > img,
+ .hb-square-home #app #hb-home-cafe-preview .hb-cafe-card,
+ .hb-square-home #app .home-event-card,
+ .hb-square-home #app .home-event-card img,
+ .hb-square-home #app .home-news-card,
+ .hb-square-home #app .home-news-card img{
+  border-radius:0!important;
+ }
+ .hb-square-home #app .card,
+ .hb-square-home #app .news-bulletin,
+ .hb-square-home #app #hb-home-naver-blog .hb-blog-cards > a,
+ .hb-square-home #app #hb-home-cafe-preview > a,
+ .hb-square-home #app .home-video-six-grid > *,
+ .hb-square-home #app .home-event-card,
+ .hb-square-home #app .home-news-card{
+  box-shadow:none!important;
+ }
+ `;
+ document.head.append(sheet);
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -750,7 +798,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
