@@ -590,6 +590,23 @@ function hbAddBandToSNS(){
  // The cloned original icon and arrow keep precisely the same dimensions.
  row.insertAdjacentElement('afterend',copy);
 }
+/* Official church group chat link, directly below YouTube in the shared SNS menu. */
+function hbAddChurchChatToSNS(){
+ const menu=document.getElementById('mobileNav');
+ if(!menu)return;
+ const url='https://open.kakao.com/o/geMlE0pf';
+ const youtube=menu.querySelector('a[href="https://www.youtube.com/@Gimpo_HBC"]');
+ if(!youtube)return;
+ let link=menu.querySelector('a[data-hb-sns-church-chat="1"]')||menu.querySelector('a[href="'+url+'"]');
+ if(!link){
+  link=document.createElement('a');
+  link.dataset.hbSnsChurchChat='1';
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  link.innerHTML='<span class="sns-mark" aria-hidden="true" style="background:#FEE500;color:#391B1B"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.49 2 10.8c0 2.75 1.83 5.16 4.6 6.55L5.5 21l4.3-2.5c.72.11 1.46.17 2.2.17 5.52 0 10-3.5 10-7.87S17.52 3 12 3z"/></svg></span><span>교회 단톡방</span><span class="sns-arrow" aria-hidden="true">↗</span>';
+  link.setAttribute('aria-label','교회 단톡방 카카오톡 오픈채팅 열기');
+ }
+ if(youtube.nextElementSibling!==link)youtube.insertAdjacentElement('afterend',link);
+}
 /* Unified section headers for blog, cafe gallery and church video. */
 function hbUnifyHomeSectionHeaders(){
  if(!document.getElementById('hb-unified-section-headings')){
@@ -2207,7 +2224,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
