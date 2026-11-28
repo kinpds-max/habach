@@ -988,6 +988,65 @@ function hbSquareHomeButtons(){
  `;
  document.head.append(style);
 }
+/* Match the press and weekly-bulletin title typography and center their headings. */
+function hbCenteredPressBulletinTitles(){
+ if(!document.getElementById('hb-centered-press-bulletin-titles')){
+  const css=document.createElement('style');
+  css.id='hb-centered-press-bulletin-titles';
+  css.textContent=`
+   html.hb-square-home #app #hb-press-preview .hb-press-head{
+     display:flex!important;align-items:center!important;justify-content:center!important;
+     position:relative!important;min-height:48px!important;
+     padding:0 84px!important;box-sizing:border-box!important;flex-wrap:nowrap!important;
+   }
+   html.hb-square-home #app #hb-press-preview .hb-press-head h2,
+   html.hb-square-home #app .hb-equal-bulletin-title{
+     font-size:clamp(22px,3vw,29px)!important;font-weight:800!important;
+     line-height:1.35!important;color:#244967!important;letter-spacing:-.025em!important;
+     text-align:center!important;margin:0!important;word-break:keep-all!important;
+   }
+   html.hb-square-home #app #hb-press-preview .hb-press-all{
+     position:absolute!important;right:0!important;top:50%!important;
+     transform:translateY(-50%)!important;font-size:14px!important;
+     white-space:nowrap!important;
+   }
+   html.hb-square-home #app .hb-equal-bulletin-heading{
+     position:relative!important;display:flex!important;
+     align-items:center!important;justify-content:center!important;
+     padding:12px 40px!important;box-sizing:border-box!important;
+     text-align:center!important;
+   }
+   html.hb-square-home #app .hb-equal-bulletin-heading>a,
+   html.hb-square-home #app .hb-equal-bulletin-heading>button{
+     position:absolute!important;right:10px!important;top:50%!important;
+     transform:translateY(-50%)!important;
+   }
+   @media(max-width:700px){
+    html.hb-square-home #app #hb-press-preview .hb-press-head{
+     padding:0 66px 0 0!important;
+     min-height:48px!important;
+    }
+    html.hb-square-home #app #hb-press-preview .hb-press-head h2{
+     margin-left:0!important;margin-right:auto!important;
+     width:100%!important;text-align:center!important;
+    }
+    html.hb-square-home #app #hb-press-preview .hb-press-all{
+     right:0!important;font-size:12px!important;
+    }
+   }
+  `;
+  document.head.append(css);
+ }
+ const labels=[...document.querySelectorAll('#app h1,#app h2,#app h3,#app h4,#app h5')]
+   .filter(el=>(el.textContent||'').replace(/\\s+/g,'').trim()==='이번주교회주보');
+ for(const title of labels){
+  // Only the home-page bulletin preview, not the article inside the bulletin board.
+  if(title.closest('.page-grid,.article,#hb-press-preview'))continue;
+  title.classList.add('hb-equal-bulletin-title');
+  const header=title.parentElement;
+  if(header)header.classList.add('hb-equal-bulletin-heading');
+ }
+}
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
  const root=document.querySelector('footer')||document.querySelector('#footer,.site-footer');
@@ -1005,7 +1064,7 @@ function hbNormalizeFooterCredit(){
   el.dataset.hbFooterCreditRegular='1';
  }
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbNormalizeFooterCredit()})}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbAddBandToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbNormalizeFooterCredit()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
