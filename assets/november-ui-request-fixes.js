@@ -2203,8 +2203,10 @@ function hbFooterVision(){
  const footer=document.querySelector('footer.hb-footer');
  if(!footer||footer.querySelector('#hb-footer-church-vision'))return;
  const p=document.createElement('p');p.id='hb-footer-church-vision';
- p.textContent='12 교회를 세우고, 300명의 선교사를 파송하고, 5000명을 먹이는 하나님이 일하시는 교회';
- p.style.cssText='box-sizing:border-box;max-width:1160px;margin:18px auto 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);text-align:center;color:#d6e2ef;font-size:13px;line-height:1.65;word-break:keep-all';
+ for(const line of ['12 교회를 세우고, 300명의 선교사를 파송하고,','5000명을 먹이는 하나님이 일하시는 교회']){
+  const span=document.createElement('span');span.textContent=line;span.style.cssText='display:block;white-space:nowrap;text-align:center';p.append(span);
+ }
+ p.style.cssText='box-sizing:border-box;max-width:1160px;margin:18px auto 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);text-align:center;color:#d6e2ef;font-size:clamp(10px,3.2vw,13px);line-height:1.7;word-break:keep-all';
  footer.append(p);
 }
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
