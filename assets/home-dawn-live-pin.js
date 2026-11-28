@@ -3,18 +3,18 @@ const isHome=()=>!location.hash||/^#\/?(?:home|index)?$/.test(location.hash);
 const exact=t=>/^(?:새벽기도|새벽설교|새벽예배)$/.test(String(t||'').replace(/\s+/g,''));
 let latest=null,pressItems=[],queued=false;
 const css=document.createElement('style');css.textContent=
-'#hb-press-preview{max-width:1180px;margin:42px auto;padding:26px 20px 32px;background:#f7fafc;border:1px solid #e2eaf2;border-radius:16px;box-sizing:border-box;width:calc(100% - 24px)}'+
+'#hb-press-preview{width:min(1160px,calc(100vw - 32px))!important;max-width:1160px!important;margin:28px auto!important;padding:22px 18px 26px;background:#f7fafc;border:1px solid #e2eaf2;border-radius:0!important;box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%)}'+
 '#hb-press-preview .hb-press-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}'+
 '#hb-press-preview h2{margin:0;font-size:clamp(22px,3vw,29px);color:#244967}'+
 '#hb-press-preview .hb-press-all{font-size:14px;font-weight:750;text-decoration:none;color:#2875ab}'+
 '#hb-press-preview .hb-press-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}'+
-'#hb-press-preview .hb-press-item{display:flex;flex-direction:column;gap:8px;padding:19px;background:#fff;border:1px solid #dce7ef;border-radius:12px;text-decoration:none;min-width:0;box-shadow:0 3px 9px rgba(20,60,100,.04)}'+
+'#hb-press-preview .hb-press-item{display:flex;flex-direction:column;gap:8px;padding:19px;background:#fff;border:1px solid #dce7ef;border-radius:0;text-decoration:none;min-width:0;box-shadow:none}'+
 '#hb-press-preview .hb-press-meta{font-size:12px;color:#6e8498;font-weight:700}'+
 '#hb-press-preview .hb-press-title{font-size:16px;font-weight:800;color:#294c67;line-height:1.5;word-break:keep-all}'+
 '#hb-press-preview .hb-press-desc{font-size:12px;color:#758a9c;line-height:1.6}'+
 '#hb-press-preview .hb-press-open{font-size:12px;color:#2d77a7;font-weight:750;margin-top:auto}'+
 '@media(max-width:720px){#hb-press-preview .hb-press-list{grid-template-columns:repeat(2,minmax(0,1fr))}}'+
-'@media(max-width:490px){#hb-press-preview .hb-press-list{grid-template-columns:1fr}#hb-press-preview{margin:24px auto;padding:22px 14px}}';
+'@media(max-width:490px){#hb-press-preview .hb-press-list{grid-template-columns:1fr}#hb-press-preview{margin:18px auto!important;padding:18px 12px!important}}';
 css.textContent+='#hb-press-preview summary::-webkit-details-marker{display:none}#hb-press-preview summary{list-style:none}#hb-press-preview summary>img{min-width:0}@media(max-width:490px){#hb-press-preview summary{gap:12px!important;padding:15px 2px!important}#hb-press-preview summary>img{width:112px!important;min-width:112px!important;aspect-ratio:4/3}#hb-press-preview .hb-press-head h2{font-size:clamp(21px,5vw,26px)}}';
 document.head.append(css);
 async function refreshData(){
@@ -54,7 +54,7 @@ function press(){
  if(existing)existing.remove();
  const section=document.createElement('section');section.id='hb-press-preview';section.setAttribute('aria-label','언론 속 하늘바람교회');
  section.dataset.pressSignature=signature;
- section.style.cssText='background:#fff;border:1px solid #dce6ef;box-shadow:none;max-width:1180px';
+ section.style.cssText='background:#fff;border:1px solid #dce6ef;box-shadow:none;width:min(1160px,calc(100vw - 32px));max-width:1160px;border-radius:0';
  const head=document.createElement('div');head.className='hb-press-head';
  const title=document.createElement('h2');title.textContent='언론 속 하늘바람교회';
  const all=document.createElement('a');all.className='hb-press-all';all.href='#/news-press';all.textContent='전체보기 →';
