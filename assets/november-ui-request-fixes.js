@@ -252,7 +252,7 @@ function hbHomeCafePreview(){
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;max-width:600px;margin:0 auto;padding:30px 24px;min-height:180px;background:#f7fbfd;border:1px solid #dce7ee;border-radius:14px;text-decoration:none;color:#245477';
  // A responsive preview matching the supplied cafe join screen, without blocked iframe content.
  preview.style.cssText='box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;max-width:none;width:100%;margin:0 auto;padding:34px 22px 24px;min-height:370px;background:#fff;border:1px solid #e8ecef;border-radius:0;text-decoration:none;color:#171717';
- const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;color:#009ee7;font-size:1em;font-weight:900;white-space:normal;word-break:keep-all">김포하늘바람교회</span><span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
+ const count=document.createElement('strong');count.style.cssText='display:block;width:100%;font-size:clamp(22px,4vw,30px);line-height:1.35;letter-spacing:-.035em;text-align:center;word-break:keep-all';count.innerHTML='<span style="display:block;font-size:.9em;font-weight:800;margin-top:4px">카페에 가입해 보세요!</span>';
 
  const cta=document.createElement('span');cta.textContent='10초 만에 가입하기';cta.style.cssText='box-sizing:border-box;display:block;width:100%;padding:15px 12px;border-radius:12px;background:#00b35a;color:#fff;font-weight:800;font-size:19px';
  preview.append(count,cta);
@@ -397,7 +397,7 @@ function hbVideoBoardButton(){
  if(!header)return;
  const row=document.createElement('div');row.id='hb-video-board-actions';
  row.style.cssText='position:absolute;right:0;margin:0;display:flex;align-items:center;justify-content:flex-end;z-index:1';
- const upload=document.createElement('a');upload.href='/admin.html#bulkVideo';upload.title='영상 등록';upload.setAttribute('aria-label','영상 등록');
+ const upload=document.createElement('a');upload.href='/admin/bulletin.html';upload.title='영상 등록';upload.setAttribute('aria-label','영상 등록');
  upload.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;min-height:20px;border:1px solid #cee0ec;border-radius:3px;padding:0;color:#215476;background:white;text-decoration:none';
  upload.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>';
  row.append(upload);
