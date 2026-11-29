@@ -371,10 +371,15 @@ function hbNewFamilyNotice(){
   notice=document.createElement('aside');
   notice.id='hb-new-family-registration-notice';
   notice.setAttribute('aria-label','새가족 등록 안내');
-  for(const line of ['새가족을 환영합니다. 새가족등록을 원하시는 성도분은','사역자분이나 새가족팀에 말씀해주시기 바랍니다.']){
+  for(const line of ['새가족분들을 환영합니다. 새가족 등록을 원하시는 성도분들은','사역자분이나 새가족팀에 말씀해주시기 바랍니다.']){
    const span=document.createElement('span');span.textContent=line;span.style.cssText='display:block;white-space:nowrap;text-align:center';notice.append(span);
   }
   notice.style.cssText='box-sizing:border-box;width:100%;max-width:none;margin:0 auto;padding:14px 8px;background:#e3eff8;color:#314e66;text-align:center;font-size:clamp(9px,3.05vw,15px);font-weight:500;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;border-bottom:1px solid #e4ebf2';
+ }
+ if(!document.getElementById('hb-family-desktop-line')){
+  const css=document.createElement('style');css.id='hb-family-desktop-line';
+  css.textContent='@media(min-width:900px){#hb-new-family-registration-notice{white-space:nowrap;text-align:center!important;font-size:clamp(12px,1.35vw,15px)!important}#hb-new-family-registration-notice>span{display:inline!important}#hb-new-family-registration-notice>span+span::before{content:" "}}';
+  document.head.append(css);
  }
  if(banner.nextElementSibling!==notice)banner.insertAdjacentElement('afterend',notice);
 }
