@@ -284,7 +284,7 @@ let hbVideoRefreshAt=0;
 function hbRefreshHomeVideos(){
  if(Date.now()-hbVideoRefreshAt<60000)return;hbVideoRefreshAt=Date.now();
  fetch('/assets/official-video-albums.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('feed');return r.json()}).then(data=>{
-  const dawn=(data['sermon-8']||[])[0],friday=(data['friday-evening']||[])[0],david=(data['david-worship']||[])[0];
+  const dawn=(data['sermon-8']||[])[0],friday=(data['friday-evening']||[]).filter(v=>/금요\s*(?:강청\s*기도회|철야|예배|설교|기도회)|철야\s*(?:기도회|예배)/.test(v.title||'')&&!/새벽/.test(v.title||'')).sort((a,b)=>{const date=v=>(v.title.match(/20\d{2}[.\-]\s*\d{1,2}[.\-]\s*\d{1,2}/)||[''])[0].split(/[.\-]/).map(x=>x.trim().padStart(2,'0')).join('');return date(b).localeCompare(date(a))})[0],david=(data['david-worship']||[])[0];
   for(const [label,video] of [['새벽설교',dawn],['금요설교',friday],['주일설교',david]]){
    if(!video||!/^[-_a-zA-Z0-9]{11}$/.test(video.id||''))continue;
    const headers=[...document.querySelectorAll('#app h2,#app h3,#app h4')];
