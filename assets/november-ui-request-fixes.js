@@ -2288,7 +2288,33 @@ function hbScrollBottomButton(){
  b.addEventListener('click',()=>{const root=document.scrollingElement||document.documentElement;window.scrollTo({top:root.scrollHeight,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
  document.body.append(b);
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton()})}
+/* Desktop social cards share the actual video grid edges. */
+function hbDesktopSocialVideoEdges(){
+ const app=document.getElementById('app');if(!app)return;
+ const grid=app.querySelector('.home-video-six-grid');
+ if(!grid)return;
+ if(!document.getElementById('hb-desktop-social-video-edges')){
+  const css=document.createElement('style');css.id='hb-desktop-social-video-edges';
+  css.textContent=`
+   @media(min-width:900px){
+    html.hb-square-home #app #hb-home-naver-blog,html.hb-square-home #app #hb-home-cafe-preview{
+     box-sizing:border-box!important;width:var(--hb-desktop-video-width,100%)!important;max-width:none!important;
+     padding-left:0!important;padding-right:0!important;
+     position:relative!important;left:50%!important;transform:translateX(-50%)!important;margin-left:0!important;margin-right:0!important;
+    }
+    html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards,html.hb-square-home #app #hb-home-naver-blog .hb-blog-cards>a,html.hb-square-home #app #hb-home-cafe-preview>a{
+     box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;
+    }
+    html.hb-square-home #app #hb-home-cafe-preview>a{padding-left:0!important;padding-right:0!important;}
+    html.hb-square-home #app #hb-home-cafe-preview>a>span:last-child{box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;align-self:stretch!important;padding:14px 12px!important;border-radius:0!important;}
+   }`;
+  document.head.append(css);
+ }
+ const align=()=>{const rect=grid.getBoundingClientRect();if(rect.width>0){const w=rect.width+'px';if(app.style.getPropertyValue('--hb-desktop-video-width')!==w)app.style.setProperty('--hb-desktop-video-width',w);}};
+ align();
+ if(!grid.dataset.hbDesktopEdgeObserver&&typeof ResizeObserver==='function'){grid.dataset.hbDesktopEdgeObserver='1';new ResizeObserver(align).observe(grid);}
+}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton();hbDesktopSocialVideoEdges()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
