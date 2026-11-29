@@ -2251,6 +2251,10 @@ function hbFooterVision(){
  }
  p.style.cssText='box-sizing:border-box;max-width:1160px;margin:18px auto 0;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.16);text-align:center;color:#d6e2ef;font-size:clamp(10px,3.2vw,13px);line-height:1.7;word-break:keep-all';
  footer.append(p);
+ const visionStyle=document.createElement('style');
+ visionStyle.id='hb-footer-vision-desktop-style';
+ visionStyle.textContent='@media (min-width: 900px){#hb-footer-church-vision{width:calc(100% - 32px);max-width:1160px!important;text-align:center!important;white-space:nowrap}#hb-footer-church-vision>span{display:inline!important}#hb-footer-church-vision>span+span::before{content:" "}}';
+ document.head.append(visionStyle);
 }
 /* Keep Hamom Contents footer credit in the same regular weight as nearby footer copy. */
 function hbNormalizeFooterCredit(){
