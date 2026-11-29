@@ -8,7 +8,9 @@ function apply(){
  for(const heading of labels){
   const key=types[heading.textContent.trim()];
   if(!key)continue;
-  const latest=(feed[key]||[]).find(item=>item&&videoId(item.id)&&typeof item.title==='string'&&item.title.trim());
+  const candidates=(feed[key]||[]).filter(item=>item&&videoId(item.id)&&typeof item.title==='string'&&item.title.trim());
+  const date=v=>(v.title.match(/20\d{2}[.\-]\s*\d{1,2}[.\-]\s*\d{1,2}/)||[''])[0].split(/[.\-]/).map(x=>x.trim().padStart(2,'0')).join('');
+  const latest=key==='friday-evening'?candidates.filter(v=>/금요\s*(?:강청\s*기도회|철야|예배|설교|기도회)|철야\s*(?:기도회|예배)/.test(v.title)&&!/새벽/.test(v.title)).sort((a,b)=>date(b).localeCompare(date(a)))[0]:candidates[0];
   if(!latest)continue;
   const box=heading.closest('.home-six-item');
   if(!box)continue;
