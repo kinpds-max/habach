@@ -2326,9 +2326,16 @@ function hbHomeFeaturedVideo(){
  let section=document.getElementById('hb-home-featured-video');
  if(!section){
   section=document.createElement('section');section.id='hb-home-featured-video';section.setAttribute('aria-label','하늘바람교회 영상');
-  const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/FNmJRjcvtfI';frame.title='하늘바람교회 영상';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0';section.append(frame);
+  const preview=document.createElement('button');preview.type='button';preview.className='hb-featured-video-preview';preview.setAttribute('aria-label','숨겨진 보물을 찾으라 영상 재생');preview.style.cssText='position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#203c5b;overflow:hidden;cursor:pointer;border-radius:0';
+  const image=document.createElement('img');image.src='https://i.ytimg.com/vi/FNmJRjcvtfI/maxresdefault.jpg';image.alt='숨겨진 보물을 찾으라! 바랄 수 없는 중에 바라는 왕의 영광';image.loading='lazy';image.style.cssText='display:block;width:100%;height:100%;object-fit:cover';image.onerror=()=>{image.onerror=null;image.src='https://i.ytimg.com/vi/FNmJRjcvtfI/hqdefault.jpg'};
+  const play=document.createElement('span');play.setAttribute('aria-hidden','true');play.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:1px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center;background:rgba(30,56,85,.78);color:white;box-shadow:0 4px 18px #0003';play.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  preview.append(image,play);section.append(preview);
+  preview.addEventListener('click',()=>{
+   const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/FNmJRjcvtfI?autoplay=1&rel=0';frame.title='하늘바람교회 영상';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0';preview.replaceWith(frame);
+  },{once:true});
   const css=document.createElement('style');css.textContent=`
-   #app #hb-home-featured-video{box-sizing:border-box;width:min(1160px,calc(100vw - 40px));max-width:100%;margin:32px auto 32px;padding:0;position:relative}\n   @media(min-width:900px){#app #hb-home-featured-video{margin-bottom:48px}}
+   #app #hb-home-featured-video{box-sizing:border-box;width:min(1160px,calc(100vw - 40px));max-width:100%;margin:32px auto 32px;padding:0;position:relative}
+   @media(min-width:900px){#app #hb-home-featured-video{margin-bottom:48px}}
    @media(min-width:900px){html.hb-square-home #app #hb-home-featured-video{width:var(--hb-desktop-video-width,100%);max-width:none;left:50%;transform:translateX(-50%);margin-left:0;margin-right:0}}
   `;section.append(css);
  }
