@@ -1803,22 +1803,27 @@ function hbReorderMainSections(){
    worship.insertAdjacentElement('beforebegin',bulletin);
   }
  }
- // Place press coverage in the lower poster area, after blog/cafe and calendar.
- if(press&&poster&&!press.contains(poster)){
-  let target=poster;
-  if(poster.closest('footer')){
-   // Footer is outside the home content in some deployments.
-   target=app.lastElementChild;
-   if(target&&target!==press&&target.nextElementSibling!==press)target.insertAdjacentElement('afterend',press);
-  }else{
-   for(let n=poster.parentElement,depth=0;n&&n!==app&&depth<7;n=n.parentElement,depth++){
-    if(n.contains(press)||n.querySelector('#hb-home-naver-blog,#hb-home-cafe-preview,#hb-new-worship-2026'))break;
-    if(n.matches('section,.card,[class*="banner"]'))target=n;
-   }
-   if(target!==press&&target.previousElementSibling!==press){
-    target.insertAdjacentElement('beforebegin',press);
-   }
+ // Keep lower media sections outside the two-column worship/calendar grid.
+ const content=app.querySelector('.home-content.container');
+ if(content){
+  let lower=content.querySelector(':scope > #hb-lower-media-stack');
+  const banners=[...app.querySelectorAll('#hb-vision-2027,.hb-mbmc-footer-banner')].filter(n=>!n.closest('footer'));
+  const items=[press,...banners].filter(Boolean);
+  if(items.length){
+   if(!lower){lower=document.createElement('div');lower.id='hb-lower-media-stack';content.append(lower);}
+   for(const item of items){if(item.parentElement!==lower)lower.append(item);}
+   if(content.lastElementChild!==lower)content.append(lower);
   }
+ }
+ if(!document.getElementById('hb-lower-media-alignment')){
+  const css=document.createElement('style');css.id='hb-lower-media-alignment';
+  css.textContent=`
+   html #app #hb-lower-media-stack{display:flex!important;flex-direction:column!important;align-items:stretch!important;box-sizing:border-box!important;width:100%!important;max-width:1160px!important;margin:0 auto!important;position:static!important;transform:none!important;grid-column:1/-1!important;gap:16px}
+   html.hb-square-home #app #hb-lower-media-stack>#hb-press-preview,html.hb-square-home #app #hb-lower-media-stack>.hb-mbmc-footer-banner,html.hb-square-home #app #hb-lower-media-stack>#hb-vision-2027{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;left:auto!important;right:auto!important;transform:none!important;position:relative!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;align-self:stretch!important}
+   html #app #hb-lower-media-stack>.hb-mbmc-footer-banner img,html #app #hb-lower-media-stack>#hb-vision-2027 img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important}
+   @media(min-width:900px){html.hb-square-home #app #hb-lower-media-stack{width:var(--hb-desktop-video-width,100%)!important;max-width:none!important}}
+  `;
+  document.head.append(css);
  }
 }
 function hbAlignHomeBlogCafeToBulletin(){
