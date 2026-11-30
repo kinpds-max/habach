@@ -29,21 +29,17 @@ async function refreshData(){
 }
 function dawn(){
  if(!isHome()||!latest)return;
- const headings=[...document.querySelectorAll('h2,h3,h4,h5,strong')].filter(x=>exact(x.textContent)&&x.getClientRects().length);
- const id=latest.id,url='https://www.youtube.com/watch?v='+id;
- for(const heading of headings){
-  let scope=heading.parentElement;
-  for(let depth=0;scope&&depth<5;depth++,scope=scope.parentElement){
-   const cards=[...scope.querySelectorAll('a,[class*="video-card"],[class*="video-item"],[class*="media-card"]')].filter(el=>el.querySelector('img')&&el.getBoundingClientRect().top>=heading.getBoundingClientRect().top-15);
-   if(!cards.length)continue;
-   const card=cards[0],a=card.matches('a')?card:card.querySelector('a');
-   if(card.dataset.hbLatestDawn===id)return;
-   if(a){a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.onclick=null}
-   const img=card.querySelector('img');if(img){img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';img.removeAttribute('srcset');img.alt=latest.title||'하늘바람교회 새벽예배'}
-   const label=card.querySelector('h3,h4,h5,[class*="title"]');if(label)label.textContent=latest.title||'하늘바람교회 새벽예배';
-   card.dataset.hbLatestDawn=id;return;
-  }
- }
+ const heading=[...document.querySelectorAll('#app .home-six-item .home-six-label strong')].find(x=>exact(x.textContent));
+ const box=heading?.closest('.home-six-item');if(!box)return;
+ let card=box.querySelector('a.sermon-album-card');
+ if(!card){card=document.createElement('a');card.className='sermon-album-card home-six-card';box.append(card);}
+ const id=latest.id;card.href='https://www.youtube.com/watch?v='+id;card.target='_blank';card.rel='noopener noreferrer';card.dataset.video=id;card.dataset.title=latest.title;
+ let thumb=card.querySelector('.sermon-album-thumb');if(!thumb){thumb=document.createElement('span');thumb.className='sermon-album-thumb';card.prepend(thumb);}
+ let img=thumb.querySelector('img');if(!img){img=document.createElement('img');img.loading='lazy';thumb.prepend(img);}
+ const src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';if(img.getAttribute('src')!==src)img.src=src;img.removeAttribute('srcset');img.alt=latest.title;
+ if(!thumb.querySelector('i')){const i=document.createElement('i');i.textContent='▶';i.setAttribute('aria-hidden','true');thumb.append(i);}
+ let copy=card.querySelector('.sermon-album-copy');if(!copy){copy=document.createElement('span');copy.className='sermon-album-copy';card.append(copy);}
+ let label=copy.querySelector('strong');if(!label){label=document.createElement('strong');copy.append(label);}if(label.textContent!==latest.title)label.textContent=latest.title;
 }
 function press(){
  if(!isHome()||!pressItems.length)return;
