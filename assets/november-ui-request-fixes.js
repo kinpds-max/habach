@@ -2319,7 +2319,22 @@ function hbDesktopSocialVideoEdges(){
  align();
  if(!grid.dataset.hbDesktopEdgeObserver&&typeof ResizeObserver==='function'){grid.dataset.hbDesktopEdgeObserver='1';new ResizeObserver(align).observe(grid);}
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton();hbDesktopSocialVideoEdges()})}
+function hbHomeFeaturedVideo(){
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const blog=document.getElementById('hb-home-naver-blog'),cafe=document.getElementById('hb-home-cafe-preview');
+ if(!blog||!cafe)return;
+ let section=document.getElementById('hb-home-featured-video');
+ if(!section){
+  section=document.createElement('section');section.id='hb-home-featured-video';section.setAttribute('aria-label','하늘바람교회 영상');
+  const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/FNmJRjcvtfI';frame.title='하늘바람교회 영상';frame.loading='lazy';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0';section.append(frame);
+  const css=document.createElement('style');css.textContent=`
+   #app #hb-home-featured-video{box-sizing:border-box;width:min(1160px,calc(100vw - 40px));max-width:100%;margin:32px auto 0;padding:0;position:relative}
+   @media(min-width:900px){html.hb-square-home #app #hb-home-featured-video{width:var(--hb-desktop-video-width,100%);max-width:none;left:50%;transform:translateX(-50%);margin-left:0;margin-right:0}}
+  `;section.append(css);
+ }
+ if(cafe.previousElementSibling!==section)cafe.before(section);
+}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton();hbDesktopSocialVideoEdges();hbHomeFeaturedVideo()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
