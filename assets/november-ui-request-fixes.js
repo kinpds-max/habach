@@ -2331,7 +2331,7 @@ function hbHomeFeaturedVideo(){
   const play=document.createElement('span');play.setAttribute('aria-hidden','true');play.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border:1px solid rgba(255,255,255,.85);border-radius:50%;display:grid;place-items:center;background:rgba(30,56,85,.78);color:white;box-shadow:0 4px 18px #0003';play.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   preview.append(image,play);section.append(preview);
   preview.addEventListener('click',()=>{
-   const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/FNmJRjcvtfI?autoplay=1&rel=0';frame.title='하늘바람교회 영상';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0';preview.replaceWith(frame);
+   const frame=document.createElement('iframe');frame.src='https://www.youtube.com/embed/FNmJRjcvtfI?autoplay=1&rel=0&controls=0&playsinline=1';frame.title='하늘바람교회 영상';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0';preview.replaceWith(frame);
   },{once:true});
   const css=document.createElement('style');css.textContent=`
    #app #hb-home-featured-video{box-sizing:border-box;width:min(1160px,calc(100vw - 40px));max-width:100%;margin:32px auto 32px;padding:0;position:relative}
