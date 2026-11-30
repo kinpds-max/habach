@@ -211,6 +211,10 @@ for key in ['sermon-1','david-worship','friday-evening']:
 # Do not cross-list a single recording as both Sunday worship and Friday vigil.
 # Retain the Sunday listing when the same ID has conflicting saved titles;
 # the Friday archive still retains its other distinct recordings.
+# A verified dawn listing must never overwrite or impersonate Sunday worship.
+dawn_ids={v['id'] for v in previous.get('sermon-8',[]) if v.get('id') and re.search(r'새벽|Dawn|Early Morning',v.get('title',''),re.I)}
+for category in ['sermon-1','david-worship','friday-evening']:
+ previous[category]=[v for v in previous.get(category,[]) if v.get('id') not in dawn_ids]
 sunday_ids={v['id'] for v in previous.get('sermon-1',[]) if v.get('id')}
 previous['friday-evening']=[v for v in previous.get('friday-evening',[]) if v.get('id') not in sunday_ids]
 out.write_text(json.dumps(previous,ensure_ascii=False,indent=2)+'\n')
