@@ -2341,7 +2341,37 @@ function hbHomeFeaturedVideo(){
  }
  if(cafe.previousElementSibling!==section)cafe.before(section);
 }
-let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton();hbDesktopSocialVideoEdges();hbHomeFeaturedVideo()})}
+/* Desktop: use one viewport-centered axis, independent of nested layout offsets. */
+function hbDesktopUnifiedAxis(){
+ const app=document.getElementById('app');if(!app)return;
+ const route=path();if(route&&route!=='home'&&route!=='index')return;
+ const grid=app.querySelector('.home-video-six-grid');if(!grid)return;
+ if(!document.getElementById('hb-desktop-unified-axis')){
+  const css=document.createElement('style');css.id='hb-desktop-unified-axis';
+  css.textContent=`
+   @media(min-width:900px){
+    html.hb-square-home #app #hb-home-naver-blog,html.hb-square-home #app #hb-home-cafe-preview,html.hb-square-home #app #hb-home-featured-video,html.hb-square-home #app #hb-lower-media-stack{
+      box-sizing:border-box!important;width:var(--hb-desktop-video-width,1160px)!important;max-width:calc(100vw - 48px)!important;
+      position:relative!important;left:var(--hb-axis-shift,0px)!important;right:auto!important;transform:none!important;margin-left:0!important;margin-right:0!important;
+      padding-left:0!important;padding-right:0!important;
+    }
+   }`;
+  document.head.append(css);
+ }
+ const align=()=>{
+  if(innerWidth<900)return;
+  const center=document.documentElement.clientWidth/2;
+  for(const el of app.querySelectorAll('#hb-home-naver-blog,#hb-home-cafe-preview,#hb-home-featured-video,#hb-lower-media-stack')){
+   const rect=el.getBoundingClientRect();if(!rect.width)continue;
+   const old=parseFloat(el.style.getPropertyValue('--hb-axis-shift'))||0;
+   const shift=Math.round((old+center-(rect.left+rect.width/2))*100)/100;
+   if(Math.abs(shift-old)>.5)el.style.setProperty('--hb-axis-shift',shift+'px');
+  }
+ };
+ align();
+ if(!grid.dataset.hbAxisObserver&&typeof ResizeObserver==='function'){grid.dataset.hbAxisObserver='1';new ResizeObserver(align).observe(grid);}
+}
+let q=false;function run(){if(q)return;q=true;requestAnimationFrame(()=>{q=false;apply();hbNewFamilyNotice();hbAddBandToSNS();hbAddChurchChatToSNS();hbUnifyHomeSectionHeaders();hbMinimalSketchHeadings();hbEditorialHomeStyling();hbSquareHomeCards();hbAlignHomeContentEdges();hbVideoAlignedMobileEdges();hbSquareHomeButtons();hbCenteredPressBulletinTitles();hbSquareWorshipAndCalendar();hbUnifyInformationHeadings();hbReplaceWorshipWithFreshTable();hbRemoveDuplicateOldWorship();hbUsePressHeadingTypography();hbMonthlyTitleAndControls();hbMatchWorshipCalendarHeadingSize();hbReorderMainSections();hbAlignHomeBlogCafeToBulletin();hbAlignCalendarDetailsToGrid();hbTightenBlogCafeGaps();hbHomeVideoTitleStyle();hbMatchInfoPanelsToCalendar();hbMatchUnderlineToPreviousCalendar();hbForceSquareCalendarCorners();hbUnifiedHomeSectionRhythm();hbFooterVision();hbNormalizeFooterCredit();hbScrollBottomButton();hbDesktopSocialVideoEdges();hbHomeFeaturedVideo();hbDesktopUnifiedAxis()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('hashchange',run);window.addEventListener('resize',run);
 new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true});
 })();
