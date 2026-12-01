@@ -1,16 +1,30 @@
 (()=>{'use strict';
-const types={'주일설교':'sermon-1','새벽설교':'sermon-8','금요설교':'friday-evening'};
-let feed={},queued=false;
+const types={'교회영상':'sermon-6','주일설교':'sermon-1','새벽설교':'sermon-8','수요설교':'sermon-2','금요설교':'sermon-7','찬양영상':'sermon-4'};
+const officialKey=k=>k==='sermon-7'?'friday-evening':k;
+let feed={},rows={},queued=false,seq=0;
 const videoId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id);
+const date=v=>{const m=String(v?.title||'').match(/(20\d{2})\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):''};
+const day=t=>{const d=new Date(t);return Number.isFinite(+d)?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d):''};
+const valid=(k,v)=>v&&videoId(v.id)&&typeof v.title==='string'&&v.title.trim()&&(k!=='sermon-7'||(/금요\s*(?:강청\s*기도회|철야|예배|설교|기도회)|철야\s*(?:기도회|예배)/.test(v.title)&&!/새벽/.test(v.title)));
+function choose(key,label){
+ const candidates=(feed[officialKey(key)]||[]).filter(v=>valid(key,v)).slice().sort((a,b)=>date(b).localeCompare(date(a)));
+ const official=candidates[0],row=rows[key];if(!row)return official;
+ const known=candidates.find(v=>v.id===row.youtube_id);
+ // Reject conflicting automated classifications, but retain explicit administrator selections.
+ const manual=row.title===label||(+new Date(row.published_at)-+new Date(row.created_at)>60000);
+ const conflict=Object.values(types).some(k=>k!==key&&(feed[officialKey(k)]||[]).some(v=>v.id===row.youtube_id));
+ if(conflict&&!known&&!manual)return official;
+ if(!manual&&!official)return undefined;
+ if(!manual&&official&&date(official)>=date(row))return official;
+ if(manual&&official&&date(official)>day(row.published_at))return official;
+ return {id:row.youtube_id,title:known?.title||row.title||label};
+}
 function apply(){
  if(!/^#\/?(?:home|index)?$/.test(location.hash||'#'))return;
  const labels=document.querySelectorAll('#app .home-six-item .home-six-label strong');
  for(const heading of labels){
-  const key=types[heading.textContent.trim()];
-  if(!key)continue;
-  const candidates=(feed[key]||[]).filter(item=>item&&videoId(item.id)&&typeof item.title==='string'&&item.title.trim());
-  const date=v=>(v.title.match(/20\d{2}[.\-]\s*\d{1,2}[.\-]\s*\d{1,2}/)||[''])[0].split(/[.\-]/).map(x=>x.trim().padStart(2,'0')).join('');
-  const latest=key==='friday-evening'?candidates.filter(v=>/금요\s*(?:강청\s*기도회|철야|예배|설교|기도회)|철야\s*(?:기도회|예배)/.test(v.title)&&!/새벽/.test(v.title)).sort((a,b)=>date(b).localeCompare(date(a)))[0]:candidates[0];
+  const label=heading.textContent.trim(),key=types[label];if(!key)continue;
+  const latest=choose(key,label);
   if(!latest)continue;
   const box=heading.closest('.home-six-item');
   if(!box)continue;
@@ -40,10 +54,22 @@ function apply(){
 }
 function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
 async function refresh(){
- try{const r=await fetch('/assets/official-video-albums.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);feed=await r.json();queue()}catch(e){console.warn('공식 영상 홈 반영 실패:',e)}
+ const token=++seq;
+ const official=fetch('/assets/official-video-albums.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
+ const database=(async()=>{
+ const cfg=window.HABACH_CONFIG||{};if(!window.supabase||!cfg.supabaseUrl||!cfg.supabasePublishableKey)throw Error('database unavailable');
+ const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+ const pairs=await Promise.all(Object.values(types).map(async key=>{const {data,error}=await sb.from('church_posts').select('youtube_id,title,published_at,created_at').eq('section_key',key).eq('published',true).not('youtube_id','is',null).order('published_at',{ascending:false}).limit(1);return [key,error?null:data?.[0]||null]}));
+ return Object.fromEntries(pairs.filter(([k,v])=>v&&videoId(v.youtube_id)));
+ })();
+ const [f,d]=await Promise.allSettled([official,database]);if(token!==seq)return;
+ if(f.status==='fulfilled')feed=f.value;
+ if(d.status==='fulfilled')rows={...rows,...d.value};
+ queue();
 }
+
 refresh();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-addEventListener('hashchange',queue);
+addEventListener('hashchange',()=>{queue();refresh()});
 new MutationObserver(queue).observe(document.getElementById('app')||document.documentElement,{childList:true,subtree:true});
 })();
