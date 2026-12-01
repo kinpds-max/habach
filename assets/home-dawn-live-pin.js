@@ -110,7 +110,7 @@ function apply(){
   if(oldPreview)oldPreview.remove();
   return;
  }
- dawn();
+ // Home video cards are managed by home-sunday-sermon-restore.js.
  press();
 }
 function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
