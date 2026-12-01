@@ -419,7 +419,7 @@ function hbVideoBoardButton(){
 }
 
 function apply(){
- const key=path();if(!key||key==='home'){hbHomeBlogPreview();hbHomeCafePreview();hbRefreshHomeVideos();hbVideoBoardButton();hbVisionBanner();hbTopVisionBanner();hbHeroBannerUploadButton();}
+ const key=path();if(!key||key==='home'){hbHomeBlogPreview();hbHomeCafePreview();hbVideoBoardButton();hbVisionBanner();hbTopVisionBanner();hbHeroBannerUploadButton();}
  const article=document.querySelector('#app .page-grid article.article');
  if(!article)return;
  if(['news-1','news-2','news-6'].includes(key))article.classList.add('hb-community-clean');
