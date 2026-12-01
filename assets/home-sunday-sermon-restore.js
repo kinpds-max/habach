@@ -14,7 +14,8 @@ function choose(key,label){
  const manual=row.title===label||(+new Date(row.published_at)-+new Date(row.created_at)>60000);
  const conflict=Object.values(types).some(k=>k!==key&&(feed[officialKey(k)]||[]).some(v=>v.id===row.youtube_id));
  if(conflict&&!known&&!manual)return official;
- if(!manual&&!official)return undefined;
+ if(!manual&&!official)return row.title===label?{id:row.youtube_id,title:row.title}:undefined;
+ if(known&&official&&known.id===official.id)return official;
  if(!manual&&official&&date(official)>=date(row))return official;
  if(manual&&official&&date(official)>day(row.published_at))return official;
  return {id:row.youtube_id,title:known?.title||row.title||label};
@@ -47,9 +48,9 @@ function apply(){
   if(!thumb.querySelector('i')){const icon=document.createElement('i');icon.setAttribute('aria-hidden','true');icon.textContent='▶';thumb.append(icon)}
   let copy=card.querySelector('.sermon-album-copy');
   if(!copy){copy=document.createElement('span');copy.className='sermon-album-copy';card.append(copy)}
-  let label=copy.querySelector('strong');
-  if(!label){label=document.createElement('strong');copy.append(label)}
-  if(label.textContent!==latest.title)label.textContent=latest.title;
+  let titleNode=copy.querySelector('strong');
+  if(!titleNode){titleNode=document.createElement('strong');copy.append(titleNode)}
+  if(titleNode.textContent!==latest.title)titleNode.textContent=latest.title;
  }
 }
 function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;apply()})}
