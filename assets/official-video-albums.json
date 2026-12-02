@@ -1979,10 +1979,6 @@
   ],
   "friday-evening": [
     {
-      "id": "2tozkQMpDIA",
-      "title": "어느 금요일에"
-    },
-    {
       "id": "RzGJUUa1GZQ",
       "title": "[금요강청기도회] 길을 걸어갈 때 - 2026. 11. 27. 하늘바람교회"
     },
@@ -2017,6 +2013,10 @@
     {
       "id": "BBky9cAXcuk",
       "title": "[금요 강청기도회] 아멘, 그 이후 - 2026. 10. 16. 하늘바람교회"
+    },
+    {
+      "id": "2tozkQMpDIA",
+      "title": "어느 금요일에"
     }
   ],
   "david-worship": [
