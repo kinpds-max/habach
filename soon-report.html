@@ -206,8 +206,11 @@
     background:#eef5fb;
   }
   body.capture-mode .scrollwrap{overflow:visible !important;}
-  body.capture-mode .sheet{max-width:none !important; width:max-content !important; min-width:820px; overflow:visible !important;}
+  body.capture-mode .sheet{max-width:none !important; width:960px !important; min-width:960px; overflow:visible !important;}
   body.capture-mode table{width:100% !important;}
+  body.capture-mode .nav-table th{white-space:normal!important;overflow-wrap:anywhere;}
+  body.capture-mode .nav-table th,body.capture-mode .nav-table td{position:static!important;}
+  body.capture-mode .scroll-hint{display:none!important;}
   body.capture-mode .row-actions{display:none !important;}
   body.capture-mode .footer-actions{display:none !important;}
   .scroll-hint{
@@ -911,7 +914,7 @@ function domSwapForCapture(){
     div.style.border = cs.border;
     div.style.background = cs.backgroundColor;
     div.style.boxSizing = cs.boxSizing;
-    div.style.whiteSpace = (el.tagName === 'TEXTAREA') ? 'pre-wrap' : 'nowrap';
+    div.style.whiteSpace = 'pre-wrap';
     div.style.wordBreak = 'break-all';
     div.style.lineHeight = cs.lineHeight;
     div.style.display = cs.display === 'none' ? 'block' : cs.display;
@@ -944,10 +947,12 @@ async function generateReportCanvas(){
     swapped = domSwapForCapture();
     await new Promise(r=>setTimeout(r, 50));
     const target = document.querySelector('.sheet');
-    const fullWidth = target.scrollWidth;
-    const fullHeight = target.scrollHeight;
+    const fullWidth = Math.ceil(target.scrollWidth);
+    const fullHeight = Math.ceil(target.scrollHeight);
+    if (!fullWidth || !fullHeight) throw new Error('보고서 크기를 확인할 수 없습니다.');
+    const scale = Math.min(2, 4096 / Math.max(fullWidth, fullHeight), Math.sqrt(8000000 / (fullWidth * fullHeight)));
     const canvas = await html2canvas(target, {
-      scale: 2,
+      scale,
       backgroundColor: '#ffffff',
       useCORS: true,
       width: fullWidth,
@@ -976,12 +981,40 @@ function reportFileBaseName(){
 async function saveAsImage(){
   try{
     const canvas = await generateReportCanvas();
-    const link = document.createElement('a');
-    link.download = `${reportFileBaseName()}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    const blob = await new Promise((resolve,reject)=>canvas.toBlob(b=>b&&b.size?resolve(b):reject(new Error('PNG 생성 실패')),'image/png'));
+    const url = URL.createObjectURL(blob);
+    const filename = reportFileBaseName()+'.png';
+    document.getElementById('report-image-preview')?.remove();
+    const panel = document.createElement('section');
+    panel.id='report-image-preview';
+    panel.style.cssText='padding:16px;background:#fff;border:1px solid #00559e;margin:12px;overflow:hidden;';
+    const heading=document.createElement('p');
+    heading.textContent='이미지가 준비되었습니다. 아래 저장 버튼을 누르거나 이미지를 길게 눌러 저장하세요.';
+    const link=document.createElement('a');
+    link.href=url;link.download=filename;link.textContent='PNG 이미지 다운로드';
+    link.style.cssText='display:inline-block;padding:12px;background:#00559e;color:white;border-radius:5px;text-decoration:none;margin:0 8px 10px 0;';
+    const img=document.createElement('img');
+    img.src=url;img.alt='순모임보고서 저장 이미지';img.style.cssText='display:block;width:100%;height:auto;';
+    const close=document.createElement('button');
+    close.type='button';close.className='btn btn-ghost';close.textContent='닫기';
+    close.onclick=()=>{panel.remove();URL.revokeObjectURL(url);};
+    panel.append(heading,link);
+    if(navigator.share && navigator.canShare && typeof File==='function'){
+      const file=new File([blob],filename,{type:'image/png'});
+      if(navigator.canShare({files:[file]})){
+        const share=document.createElement('button');share.type='button';share.className='btn btn-ghost';share.textContent='파일 공유 / 저장';
+        share.onclick=async()=>{try{await navigator.share({files:[file],title:'순모임보고서'});}catch(e){if(e.name!=='AbortError')alert('PNG 다운로드 또는 이미지 길게 누르기를 이용해주세요.');}};
+        panel.append(share);
+      }
+    }
+    panel.append(close,img);
+    document.querySelector('.sheet').insertAdjacentElement('afterend',panel);
+    panel.scrollIntoView({block:'start'});
+    return true;
   }catch(e){
-    alert('이미지 저장 중 문제가 발생했습니다. 인터넷 연결을 확인하시거나, 인쇄(PDF저장) 기능을 대신 이용해주세요.');
+    console.error('Report PNG export failed',e);
+    alert('이미지 생성에 실패했습니다. '+(e.message||'')+' (인쇄/PDF 저장도 이용할 수 있습니다.)');
+    return false;
   }
 }
 
