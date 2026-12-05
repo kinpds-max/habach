@@ -306,17 +306,22 @@ body:not(.hb-soon-unlocked) .sheet{display:none!important}
 body:not(.capture-mode) .scrollwrap{display:block;max-width:100%;width:100%;overflow-x:auto!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:auto;scrollbar-color:#00559e #e2ddd3;}
 body:not(.capture-mode) .nav-table th{white-space:normal!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.4;}
 @media screen and (max-width:820px){
- body:not(.capture-mode) #memberTable{width:860px!important;min-width:860px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate;border-spacing:0;}
- body:not(.capture-mode) #memberTable col:nth-child(1){width:100px;}
- body:not(.capture-mode) #memberTable col:nth-child(2),body:not(.capture-mode) #memberTable col:nth-child(3),body:not(.capture-mode) #memberTable col:nth-child(4){width:64px;}
- body:not(.capture-mode) #memberTable col:nth-child(5),body:not(.capture-mode) #memberTable col:nth-child(7){width:84px;}
- body:not(.capture-mode) #memberTable col:nth-child(6),body:not(.capture-mode) #memberTable col:nth-child(8){width:200px;}
- body:not(.capture-mode) #prayerTable{width:860px!important;min-width:860px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate;border-spacing:0;}
- body:not(.capture-mode) .nav-table th{font-size:12px;padding:8px 6px;}
+ body:not(.capture-mode) #memberTable{width:460px!important;min-width:460px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate;border-spacing:0;}
+ body:not(.capture-mode) #memberTable col:nth-child(1){width:64px;}
+ body:not(.capture-mode) #memberTable col:nth-child(2),body:not(.capture-mode) #memberTable col:nth-child(3),body:not(.capture-mode) #memberTable col:nth-child(4){width:36px;}
+ body:not(.capture-mode) #memberTable col:nth-child(5),body:not(.capture-mode) #memberTable col:nth-child(7){width:52px;}
+ body:not(.capture-mode) #memberTable col:nth-child(6),body:not(.capture-mode) #memberTable col:nth-child(8){width:92px;}
+ body:not(.capture-mode) #prayerTable{width:460px!important;min-width:460px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate;border-spacing:0;}
+ body:not(.capture-mode) .nav-table th{font-size:11px;padding:5px 2px;}
  body:not(.capture-mode) .nav-table td input,body:not(.capture-mode) .nav-table td textarea{font-size:13px!important;min-width:0;max-width:100%;}
- body:not(.capture-mode) #prayerTable th:first-child{width:100px!important;}
- body:not(.capture-mode) #prayerTable th:not(:first-child){width:190px!important;}
+ body:not(.capture-mode) #prayerTable th:first-child{width:68px!important;}
+ body:not(.capture-mode) #prayerTable th:not(:first-child){width:98px!important;}
  body:not(.capture-mode) .scroll-hint{display:flex;}
+ body:not(.capture-mode) .nav-table td{padding:4px 2px;}
+ body:not(.capture-mode) #memberTable th.name-col,body:not(.capture-mode) #memberTable td:first-child,body:not(.capture-mode) #prayerTable th:first-child,body:not(.capture-mode) #prayerTable td:first-child{min-width:0!important;}
+ body:not(.capture-mode) #memberTable th[rowspan][style]{min-width:0!important;}
+ body:not(.capture-mode) #memberTable .name-cell{padding-left:2px;}
+ body:not(.capture-mode) .section{padding-left:8px;padding-right:8px;}
 }
 
 </style>
