@@ -327,17 +327,34 @@ function hbVisionBanner(){
   old.querySelector('img')?.addEventListener('load',alignUploadWithImage,{once:true});
   window.addEventListener('resize',alignUploadWithImage,{passive:true});
  }
- // Keep a distinct uploaded vision image above MBMC only when one actually exists.
- if(document.getElementById('hb-vision-2027'))return;
- const section=document.createElement('section');section.id='hb-vision-2027';
- section.style.cssText='display:none;max-width:1180px;margin:12px auto 0;padding:0 16px;box-sizing:border-box';
- const img=document.createElement('img');
- img.alt='2027 비전 현수막';img.loading='lazy';
- img.style.cssText='display:block;width:100%;height:auto;object-fit:contain;border-radius:4px';
- img.onload=()=>{section.style.display='block'};
- img.onerror=()=>{section.remove()};
- section.append(img);old.before(section);
- img.src='https://veghdecosrimscedkrdo.supabase.co/storage/v1/object/public/habach-bulletins/admin/site-vision-banner?v='+Date.now();
+ // Update the existing footer image, rather than adding a hidden duplicate.
+ const link=old.querySelector('a:not(#hb-footer-banner-upload)');
+ const img=link?.querySelector('img');
+ if(!img||img.dataset.hbBannerBound)return;
+ img.dataset.hbBannerBound='1';
+ const publicUrl='https://veghdecosrimscedkrdo.supabase.co/storage/v1/object/public/habach-bulletins/admin/site-vision-banner';
+ const refresh=()=>{
+  const fresh=publicUrl+'?v='+Date.now();
+  const probe=new Image();
+  probe.onload=()=>{
+   if(!img.isConnected)return;
+   img.src=fresh;img.alt='하늘바람교회 행사 안내 배너';
+   link.href=fresh;link.target='_blank';link.rel='noopener noreferrer';
+   link.setAttribute('aria-label','교회 하단 배너 크게 보기');
+   img.style.setProperty('height','auto','important');
+   img.style.setProperty('object-fit','contain','important');
+  };
+  probe.onerror=()=>{
+   if(!img.isConnected)return;
+   img.src='https://d2ol7oe51mr4n9.cloudfront.net/user_38vbAv9qgw2UH7cP3nl562ZKIOp/146c92a7-8e6a-4bff-be8c-7236e4f629f5.jpg';
+   img.alt='MBMC 미션브릿지 2026 선교대회';link.href='#/ministry-4';link.removeAttribute('target');link.setAttribute('aria-label','미션브릿지 선교대회 자세히 보기');
+  };
+  probe.src=fresh;
+ };
+ refresh();
+ window.addEventListener('pageshow',e=>{if(e.persisted&&img.isConnected)refresh()});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&img.isConnected)refresh()});
+
 }
 function hbTopVisionBanner(){
  const hero=document.getElementById('hero')||document.querySelector('.mainhero')||document.querySelector('section.hero');
