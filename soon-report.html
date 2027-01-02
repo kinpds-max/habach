@@ -495,30 +495,29 @@ document.getElementById('gatePw').addEventListener('keydown', e=>{ if(e.key==='E
 const memberCols = ["name","sun","wed","fri","dawn","absReason1","absReason2","w1","w2","w3","w4","w5","w6","w7"];
 
 // ▼▼▼ 순별 순원 명단 데이터 (대표님이 주신 데이터로 이 부분을 채워넣습니다) ▼▼▼
-const SOON_DATA = {
-  "강신혜 - 제시카": ["강신혜","신정이","강경희","고은희","양경숙","조영희","홍순순"],
-  "정애진 - 에스더": ["정애진","김태일","김효미","문희실","이주희","장경숙","김효정"],
-  "김동현 - 샤밈": ["김동현","조문도","윤기현","홍준석","이승빈","권주안","권철안","최근일","이웅연","가은택"],
-  "이은주 - 폭": ["이은주","임지현","이자영","임승미","한 경"],
-  "유성욱 - 람세스": ["유성욱","이성모","김정일","문희창","은희철","홍승천"],
-  "민태정 - 에드나": ["민태정","정명숙","심상미","이윤남","조정희","한성매"],
-  "정석호 - 말레이": ["정석호","김지호","강영출","안송현","이영규","이 삭"],
-  "유선화 - 릭": ["유선화","홍정윤","강문정","정향옥","신유란","연가현"],
-  "김선숙 - 압딜": ["김선숙","홍승례","김은아","이유진","장채연","칼 라"],
-  "장진영, 추은정 - 산토시": ["장진영","추은정","박인경","서유정","조기영"],
-  "말루요&안나 (문희경, 허갑순)": ["문희경","허갑순"],
-  "지원수 - POG": ["지원수","최진수","김강호","장기영","전명호","최홍장","송완규"],
-};
+// 2027년 제20회 사무연회 234스몰 조직표 (목장·스몰장·부스몰장·식구)
+const SOON_GROUPS = [{"district":1,"pastor":"김동현","name":"디아스포라","leader":"이성모","vice":"홍준석","members":["김현일","이주현","조문도","조세연","조재봉"]},{"district":1,"pastor":"김동현","name":"미얀마","leader":"김동현","vice":"이승빈","members":["가은택","권주안","권철안","김요한","윤기현","이웅연"]},{"district":2,"pastor":"정관용","name":"파키스탄","leader":"민선호","vice":"김지호","members":["김강호","김정일","신동원","심훈식","지원수"]},{"district":2,"pastor":"정관용","name":"베트남","leader":"정관용","vice":"최근일","members":["문희창","박태선","전명호","정세혁","최홍장"]},{"district":3,"pastor":"유성욱","name":"스리랑카","leader":"안송현","vice":"권문택","members":["가 말","김명환","김춘호","이 삭","이영규","정석호"]},{"district":3,"pastor":"유성욱","name":"남아공","leader":"유성욱","vice":"홍승천","members":["강영출","남호원","은희철","장기영","홍영기"]},{"district":4,"pastor":"홍후기","name":"호주","leader":"홍후기","vice":"최권영","members":["안주철","임응빈","전용태"]},{"district":4,"pastor":"홍후기","name":"NK (북한)","leader":"최진수","vice":"추동한","members":["류재규","이건석","임종표","정한욱","한오식"]},{"district":5,"pastor":"장진영","name":"요르단","leader":"홍정윤","vice":"김은아","members":["김지혜","연가현","유선화","추은정","칼 라"]},{"district":5,"pastor":"장진영","name":"튀르키예","leader":"장진영","vice":"이유진","members":["김선숙","박인경","신유란","양선주","이유리","장채연","정향옥"]},{"district":6,"pastor":"이은주","name":"필리핀","leader":"임지현","vice":"정명숙","members":["강문정","김윤화","서유정","이자영","임승미","황옥진"]},{"district":6,"pastor":"이은주","name":"말레이시아","leader":"이은주","vice":"김민주","members":["고은희","조기영","조래명","한 경","홍승례"]},{"district":7,"pastor":"정애진","name":"네팔","leader":"김태일","vice":"김경자","members":["심상미","장미령","조영희","한성매"]},{"district":7,"pastor":"정애진","name":"캄보디아","leader":"민태정","vice":"이윤남","members":["강경희","강신혜","장경숙","양경숙"]},{"district":7,"pastor":"정애진","name":"인도","leader":"정애진","vice":"조정희","members":["김효미","문희실","신정이","이주희","홍순순"]},{"district":7,"pastor":"정애진","name":"사우디","leader":"정세령","vice":"이영주","members":["이보영"]},{"district":8,"pastor":"문희경","name":"러시아","leader":"문희경","vice":"추애경","members":["강영순","김분이","김명자","이복동","최재숙","정옥분"]},{"district":8,"pastor":"문희경","name":"예루살렘","leader":"허갑순","vice":"문영금","members":["김금숙","김점순","심순남","박인식","주미정"]}];
+const SOON_DATA = Object.fromEntries(SOON_GROUPS.map(g=>[
+  g.leader+' - '+g.name,[g.leader,g.vice,...g.members]
+]));
 // ▲▲▲ 여기까지 ▲▲▲
 
 function populateSoonSelect(){
   const sel = document.getElementById('soonName');
   sel.innerHTML = '<option value="">-- 순을 선택하세요 --</option>';
-  Object.keys(SOON_DATA).forEach(name=>{
+  const districts = new Map();
+  SOON_GROUPS.forEach(g=>{
+    let group = districts.get(g.district);
+    if(!group){
+      group = document.createElement('optgroup');
+      group.label = g.district+'목장 · '+g.pastor;
+      districts.set(g.district,group);
+      sel.appendChild(group);
+    }
     const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    sel.appendChild(opt);
+    opt.value = g.leader+' - '+g.name;
+    opt.textContent = g.leader+' - '+g.name;
+    group.appendChild(opt);
   });
   const manualOpt = document.createElement('option');
   manualOpt.value = "__manual__";
